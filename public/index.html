@@ -24,33 +24,47 @@
     --teal: #148f85;
     --teal-soft: #e9f8f7;
     --teal-border: #b7e6e2;
-    --bg: #f6f8f7;
+    --bg: #f3f6f4;
     --surface: #ffffff;
-    --ink: #17332b;
-    --muted: #5a6e67;
-    --border: #dfe7e3;
+    --ink: #152e27;
+    --muted: #586c65;
+    --border: #dce5e0;
     --radius: 18px;
+    --shadow-sm: 0 2px 8px rgba(7, 61, 49, 0.05);
+    --shadow-md: 0 12px 30px rgba(7, 61, 49, 0.08);
   }
 
   * { box-sizing: border-box; }
 
+  :focus-visible {
+    outline: 3px solid rgba(230, 184, 76, 0.85);
+    outline-offset: 2px;
+  }
+
   body {
     margin: 0;
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(11, 93, 68, 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
     color: var(--ink);
     font-family: "Segoe UI", "Inter", system-ui, -apple-system, Arial, sans-serif;
-    line-height: 1.5;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
   }
 
   header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
     background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
     color: #fff;
-    padding: 16px 22px;
-    border-bottom: 4px solid var(--gold);
+    padding: 14px 24px;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(7, 61, 49, 0.14);
   }
 
   .nav {
-    max-width: 1120px;
+    max-width: 1200px;
     margin: 0 auto;
     display: flex;
     align-items: center;
@@ -62,42 +76,43 @@
   .brand-wrap { display: flex; align-items: center; gap: 12px; }
 
   .brand-badge {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
     background: var(--gold);
     color: var(--emerald-dark);
     font-weight: 900;
-    font-size: 18px;
+    font-size: 17px;
     display: flex;
     align-items: center;
     justify-content: center;
     letter-spacing: -0.5px;
     flex-shrink: 0;
+    box-shadow: inset 0 -2px 0 rgba(7, 61, 49, 0.18);
   }
 
-  .brand { font-weight: 800; font-size: 22px; letter-spacing: 0.2px; line-height: 1.15; }
-  .tag { font-size: 12px; color: #f4e6be; margin-top: 2px; letter-spacing: 0.3px; }
+  .brand { font-weight: 800; font-size: 21px; letter-spacing: 0.15px; line-height: 1.15; }
+  .tag { font-size: 12px; color: #f4e6be; margin-top: 2px; letter-spacing: 0.25px; }
 
   .credit-pill {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(230, 184, 76, 0.55);
     color: #fff;
     padding: 7px 14px;
     border-radius: 99px;
     font-size: 12.5px;
     font-weight: 600;
-    letter-spacing: 0.2px;
+    backdrop-filter: blur(6px);
   }
   .credit-pill span { color: var(--gold); }
 
   .layout {
-    max-width: 1120px;
-    margin: 28px auto;
-    padding: 0 18px;
+    max-width: 1200px;
+    margin: 24px auto 32px;
+    padding: 0 20px;
     display: grid;
-    grid-template-columns: 260px 1fr;
-    gap: 22px;
+    grid-template-columns: 272px minmax(0, 1fr);
+    gap: 24px;
     align-items: start;
   }
 
@@ -106,9 +121,9 @@
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 16px;
-    box-shadow: 0 8px 24px rgba(11, 93, 68, 0.06);
+    box-shadow: var(--shadow-md);
     position: sticky;
-    top: 20px;
+    top: 96px;
   }
 
   .new-chat-btn {
@@ -117,15 +132,15 @@
     background: linear-gradient(135deg, var(--emerald) 0%, #117a5a 100%);
     color: #fff;
     padding: 12px 16px;
-    border-radius: 14px;
+    border-radius: 13px;
     font: inherit;
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
     box-shadow: 0 4px 12px rgba(11, 93, 68, 0.22);
-    transition: transform 0.12s ease, opacity 0.15s ease;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
   }
-  .new-chat-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+  .new-chat-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(11, 93, 68, 0.28); }
 
   .sidebar-head {
     display: flex;
@@ -136,10 +151,10 @@
   }
 
   .sidebar-title {
-    font-size: 11.5px;
-    font-weight: 700;
+    font-size: 11px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.7px;
+    letter-spacing: 0.75px;
     color: var(--muted);
     margin: 0;
   }
@@ -153,8 +168,9 @@
     font-weight: 700;
     cursor: pointer;
     padding: 2px 4px;
+    border-radius: 6px;
   }
-  .clear-all-btn:hover { color: #7c2448; text-decoration: underline; }
+  .clear-all-btn:hover { color: #7c2448; background: var(--pink-soft); }
 
   .recent-list { display: flex; flex-direction: column; gap: 8px; }
 
@@ -164,7 +180,7 @@
   .recent-item {
     width: 100%;
     text-align: left;
-    background: var(--bg);
+    background: #f8faf9;
     border: 1px solid var(--border);
     color: var(--ink);
     padding: 10px 12px;
@@ -186,7 +202,7 @@
 
   .recent-del {
     border: 1px solid var(--border);
-    background: var(--bg);
+    background: #f8faf9;
     color: var(--muted);
     width: 34px;
     height: 36px;
@@ -209,8 +225,8 @@
 
   .sidebar-note {
     margin-top: 18px;
-    padding: 12px;
-    border-radius: 12px;
+    padding: 12px 13px;
+    border-radius: 13px;
     background: var(--gold-soft);
     border: 1px solid var(--gold-border);
     font-size: 12px;
@@ -218,24 +234,69 @@
   }
   .sidebar-note strong { display: block; color: var(--emerald-dark); margin-bottom: 2px; }
 
-  main { min-width: 0; }
-  .hero { text-align: center; margin-bottom: 20px; }
-  .hero h1 { font-size: clamp(26px, 4.5vw, 38px); margin: 0 0 6px; color: var(--emerald-dark); letter-spacing: -0.3px; }
-  .hero p { color: var(--muted); margin: 0; font-size: 15.5px; }
+  main { min-width: 0; display: flex; flex-direction: column; gap: 16px; }
 
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+  .hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hero h1 { font-size: clamp(24px, 3.6vw, 32px); margin: 0 0 3px; color: var(--emerald-dark); letter-spacing: -0.35px; line-height: 1.15; }
+  .hero p { color: var(--muted); margin: 0; font-size: 14.5px; }
+
+  .explore-toggle {
+    border: 1px solid var(--border);
+    background: #f8faf9;
+    color: var(--emerald-dark);
+    border-radius: 12px;
+    padding: 9px 14px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .explore-toggle:hover { background: var(--emerald-soft); border-color: var(--emerald); }
+
+  .explore-shelf { display: flex; flex-direction: column; gap: 12px; }
+  .explore-shelf.collapsed { display: none; }
+
+  .shelf-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.75px;
+    color: var(--muted);
+    padding-left: 2px;
+  }
+
+  .essentials-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 
   .card {
-    border-radius: 16px;
-    padding: 14px;
+    border-radius: 15px;
+    padding: 14px 15px;
     text-align: left;
     cursor: pointer;
     font: inherit;
     border: 1px solid transparent;
-    transition: transform 0.14s ease, box-shadow 0.14s ease;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
-  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06); }
-  .card-title { font-weight: 800; font-size: 14.5px; margin-bottom: 3px; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(7, 61, 49, 0.08); }
+  .card-title { font-weight: 800; font-size: 14.5px; margin-bottom: 2px; }
   .card-sub { font-size: 12px; opacity: 0.85; }
 
   .card.emerald { background: var(--emerald-soft); border-color: #b7decb; color: var(--emerald-dark); }
@@ -245,44 +306,62 @@
   .card.plum { background: var(--plum-soft); border-color: var(--plum-border); color: #3c2f9c; }
   .card.teal { background: var(--teal-soft); border-color: var(--teal-border); color: #0e5c55; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 18px; }
-
-  .chip {
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--ink);
-    border-radius: 99px;
-    padding: 7px 14px;
-    cursor: pointer;
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 600;
-    transition: background 0.15s ease, border-color 0.15s ease;
-  }
-  .chip:hover { background: var(--sky-soft); border-color: var(--sky); color: #164e73; }
-
   .panel {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 22px;
-    box-shadow: 0 12px 32px rgba(11, 93, 68, 0.08);
+    box-shadow: var(--shadow-md);
     overflow: hidden;
   }
 
   .chat {
-    min-height: 320px;
-    max-height: 62vh;
+    min-height: 360px;
+    max-height: 64vh;
     overflow-y: auto;
-    padding: 22px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    background: #fcfdfd;
+    background: linear-gradient(180deg, #fcfefd 0%, #f8fbf9 100%);
   }
 
-  .msg { max-width: 88%; padding: 14px 18px; border-radius: 18px; line-height: 1.62; font-size: 14.5px; word-wrap: break-word; }
-  .bot { background: var(--emerald-soft); color: var(--ink); align-self: flex-start; border: 1px solid #d2e7dc; border-bottom-left-radius: 6px; }
-  .user { background: var(--emerald); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; white-space: pre-wrap; }
+  .msg {
+    max-width: min(76ch, 88%);
+    padding: 14px 18px;
+    border-radius: 18px;
+    line-height: 1.65;
+    font-size: 14.5px;
+    word-wrap: break-word;
+    box-shadow: var(--shadow-sm);
+  }
+  .msg::before {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    margin-bottom: 5px;
+    opacity: 0.72;
+  }
+  .bot {
+    background: var(--surface);
+    color: var(--ink);
+    align-self: flex-start;
+    border: 1px solid #d2e7dc;
+    border-left: 4px solid var(--emerald);
+    border-bottom-left-radius: 6px;
+  }
+  .bot::before { content: "Islamic GPT"; color: var(--emerald-dark); }
+
+  .user {
+    min-width: 84px;
+    background: linear-gradient(135deg, var(--emerald) 0%, #0f7052 100%);
+    color: #fff;
+    align-self: flex-end;
+    border-bottom-right-radius: 6px;
+    white-space: pre-wrap;
+  }
+  .user::before { content: "You"; color: #f4e6be; }
 
   .bot p { margin: 0 0 10px; }
   .bot p:last-child { margin-bottom: 0; }
@@ -293,7 +372,7 @@
   .bot ol { counter-reset: item; }
   .bot ol li {
     counter-increment: item;
-    background: var(--surface);
+    background: #f8fbf9;
     border: 1px solid #cfe3d8;
     border-left: 4px solid var(--gold);
     border-radius: 12px;
@@ -317,7 +396,7 @@
     justify-content: center;
   }
   .bot ul li {
-    background: var(--surface);
+    background: #f8fbf9;
     border: 1px solid #d5e6f2;
     border-left: 4px solid var(--sky);
     border-radius: 12px;
@@ -339,13 +418,13 @@
 
   .module-box {
     width: 100%;
-    max-width: 700px;
+    max-width: 740px;
     align-self: flex-start;
     background: var(--surface);
-    border: 2px solid var(--border);
+    border: 1.5px solid var(--border);
     border-radius: 18px;
-    padding: 18px;
-    box-shadow: 0 8px 20px rgba(11, 93, 68, 0.07);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
   }
   .module-box.theme-emerald { border-color: #9fd0b9; }
   .module-box.theme-gold { border-color: var(--gold-border); }
@@ -365,7 +444,7 @@
   .theme-teal .module-pill { background: var(--teal-soft); color: #0e5c55; border: 1px solid var(--teal-border); }
 
   .module-meta {
-    background: var(--bg);
+    background: #f8faf9;
     color: var(--muted);
     border: 1px solid var(--border);
     padding: 4px 12px;
@@ -385,12 +464,12 @@
     margin-left: 6px;
   }
 
-  .module-title { font-size: 17px; font-weight: 800; color: var(--emerald-dark); margin: 4px 0 12px; }
+  .module-title { font-size: 17.5px; font-weight: 800; color: var(--emerald-dark); margin: 4px 0 12px; }
 
   .module-points { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: point; }
   .module-points li {
     counter-increment: point;
-    background: var(--bg);
+    background: #f8faf9;
     border: 1px solid var(--border);
     border-left: 4px solid var(--emerald);
     border-radius: 12px;
@@ -438,7 +517,7 @@
   .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .quiz-opt {
     border: 1.5px solid var(--border);
-    background: var(--bg);
+    background: #f8faf9;
     color: var(--ink);
     padding: 12px 14px;
     border-radius: 14px;
@@ -473,17 +552,25 @@
   }
   .module-btn:hover:not(:disabled) { background: var(--emerald-dark); }
   .module-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .module-btn.secondary { background: var(--bg); color: var(--ink); border: 1.5px solid var(--border); }
+  .module-btn.secondary { background: #f8faf9; color: var(--ink); border: 1.5px solid var(--border); }
   .module-btn.secondary:hover:not(:disabled) { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); }
 
   .loading-note { font-size: 13.5px; color: var(--muted); padding: 12px 0; font-weight: 600; }
 
-  .composer { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; border-top: 1px solid var(--border); background: var(--surface); }
+  .composer {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px 12px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    align-items: center;
+  }
   textarea {
     resize: none;
     min-height: 50px;
     max-height: 130px;
-    flex: 1;
+    width: 100%;
     border: 1px solid #cfdcd6;
     border-radius: 14px;
     padding: 13px 15px;
@@ -495,41 +582,47 @@
   }
   .send-btn {
     border: 0;
-    background: var(--emerald);
+    background: linear-gradient(135deg, var(--emerald) 0%, #117a5a 100%);
     color: #fff;
+    height: 50px;
     padding: 0 22px;
     border-radius: 14px;
     font: inherit;
     font-weight: 700;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: opacity 0.15s ease, transform 0.12s ease;
     white-space: nowrap;
   }
-  .send-btn:hover { background: var(--emerald-dark); }
+  .send-btn:hover:not(:disabled) { transform: translateY(-1px); }
   .send-btn:disabled { opacity: 0.6; cursor: wait; }
 
   .composer-hint {
-    width: 100%;
+    grid-column: 1 / -1;
     font-size: 11.5px;
     color: var(--muted);
     padding-left: 2px;
   }
 
-  .note { text-align: center; color: var(--muted); font-size: 12px; line-height: 1.5; margin: 16px auto 0; max-width: 720px; }
-  footer { text-align: center; padding: 24px 18px 30px; color: var(--muted); font-size: 12.5px; }
+  .note { text-align: center; color: var(--muted); font-size: 12px; line-height: 1.5; margin: 2px auto 0; max-width: 740px; }
+  footer { text-align: center; padding: 12px 18px 28px; color: var(--muted); font-size: 12.5px; }
   footer strong { color: var(--emerald-dark); }
 
-  @media (max-width: 860px) {
+  @media (max-width: 1060px) {
+    .essentials-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 920px) {
     .layout { grid-template-columns: 1fr; }
     .sidebar { position: static; }
     .cards { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
-    .cards { grid-template-columns: 1fr; }
+    header { padding: 14px 16px; }
+    .layout { padding: 0 14px; margin-top: 16px; }
+    .essentials-grid, .cards { grid-template-columns: 1fr; }
     .quiz-options { grid-template-columns: 1fr; }
-    .composer { flex-direction: column; }
-    .send-btn { padding: 14px; }
+    .composer { grid-template-columns: 1fr; }
+    .send-btn { width: 100%; }
     .msg { max-width: 94%; }
     .credit-pill { width: 100%; text-align: center; }
   }
@@ -570,42 +663,61 @@
 
   <main>
     <section class="hero">
-      <h1>Assalamu Alaikum!</h1>
-      <p>Clear, accurate, and complete Islamic learning—backed by the Quran and Sihah Sittah.</p>
+      <div>
+        <h1>Assalamu Alaikum!</h1>
+        <p>Clear, accurate, and complete Islamic learning—backed by the Quran and Sihah Sittah.</p>
+      </div>
+      <button type="button" class="explore-toggle" id="exploreToggleBtn" aria-expanded="true">Hide Topics</button>
     </section>
 
-    <section class="cards" aria-label="Learning topics">
-      <button type="button" class="card emerald" id="quranCardBtn">
-        <div class="card-title">Quran Corner</div>
-        <div class="card-sub">Explore its teachings</div>
-      </button>
-      <button type="button" class="card gold" id="quizCardBtn">
-        <div class="card-title">Daily Quiz</div>
-        <div class="card-sub">One-by-one choices</div>
-      </button>
-      <button type="button" class="card sky" id="prophetsCardBtn">
-        <div class="card-title">Prophets</div>
-        <div class="card-sub">Discover their stories</div>
-      </button>
-      <button type="button" class="card pink" id="duasCardBtn">
-        <div class="card-title">Daily Duas</div>
-        <div class="card-sub">Learn and remember</div>
-      </button>
-      <button type="button" class="card plum" id="asharahCardBtn">
-        <div class="card-title">Asharah Mubasharah</div>
-        <div class="card-sub">Ten promised Paradise</div>
-      </button>
-      <button type="button" class="card teal" id="companionsCardBtn">
-        <div class="card-title">Companions (PBUH)</div>
-        <div class="card-sub">Sahabah key points</div>
-      </button>
-    </section>
+    <div class="explore-shelf" id="exploreShelf">
+      <div class="shelf-label">Core Essentials</div>
+      <section class="essentials-grid" aria-label="Essential topics">
+        <button type="button" class="card emerald chip" data-q="What are the five pillars of Islam?">
+          <div class="card-title">Five pillars of Islam</div>
+          <div class="card-sub">Core foundations</div>
+        </button>
+        <button type="button" class="card sky chip" data-q="What are the five daily prayers?">
+          <div class="card-title">Daily prayers</div>
+          <div class="card-sub">Five daily Salah</div>
+        </button>
+        <button type="button" class="card gold chip" data-q="What is Ramadan?">
+          <div class="card-title">Ramadan</div>
+          <div class="card-sub">Fasting &amp; Quran</div>
+        </button>
+        <button type="button" class="card teal chip" data-q="Tell me about Prophet Muhammad (peace be upon him) with all major historical facts.">
+          <div class="card-title">Prophet Muhammad (PBUH)</div>
+          <div class="card-sub">Complete Seerah facts</div>
+        </button>
+      </section>
 
-    <div class="chips" aria-label="Quick questions">
-      <button type="button" class="chip" data-q="What are the five pillars of Islam?">Five pillars of Islam</button>
-      <button type="button" class="chip" data-q="What are the five daily prayers?">Daily prayers</button>
-      <button type="button" class="chip" data-q="What is Ramadan?">Ramadan</button>
-      <button type="button" class="chip" data-q="Tell me about Prophet Muhammad (peace be upon him) with all major historical facts.">Prophet Muhammad (PBUH)</button>
+      <div class="shelf-label">Interactive Decks</div>
+      <section class="cards" aria-label="Learning topics">
+        <button type="button" class="card emerald" id="quranCardBtn">
+          <div class="card-title">Quran Corner</div>
+          <div class="card-sub">Explore its teachings</div>
+        </button>
+        <button type="button" class="card gold" id="quizCardBtn">
+          <div class="card-title">Daily Quiz</div>
+          <div class="card-sub">One-by-one choices</div>
+        </button>
+        <button type="button" class="card sky" id="prophetsCardBtn">
+          <div class="card-title">Prophets</div>
+          <div class="card-sub">Discover their stories</div>
+        </button>
+        <button type="button" class="card pink" id="duasCardBtn">
+          <div class="card-title">Daily Duas</div>
+          <div class="card-sub">Learn and remember</div>
+        </button>
+        <button type="button" class="card plum" id="asharahCardBtn">
+          <div class="card-title">Asharah Mubasharah</div>
+          <div class="card-sub">Ten promised Paradise</div>
+        </button>
+        <button type="button" class="card teal" id="companionsCardBtn">
+          <div class="card-title">Companions (PBUH)</div>
+          <div class="card-sub">Sahabah key points</div>
+        </button>
+      </section>
     </div>
 
     <section class="panel" aria-label="Chat window">
@@ -1019,6 +1131,8 @@ const input = document.getElementById('question');
 const sendBtn = document.getElementById('send');
 const newChatBtn = document.getElementById('newChatBtn');
 const clearAllChatsBtn = document.getElementById('clearAllChatsBtn');
+const exploreToggleBtn = document.getElementById('exploreToggleBtn');
+const exploreShelf = document.getElementById('exploreShelf');
 const quranCardBtn = document.getElementById('quranCardBtn');
 const quizCardBtn = document.getElementById('quizCardBtn');
 const prophetsCardBtn = document.getElementById('prophetsCardBtn');
@@ -1048,6 +1162,12 @@ let asharahIndex = 0;
 let companionIndex = 0;
 let moduleBoxEl = null;
 let isLoadingDynamic = false;
+
+function setExploreCollapsed(collapsed) {
+  exploreShelf.classList.toggle('collapsed', collapsed);
+  exploreToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+  exploreToggleBtn.textContent = collapsed ? 'Show Topics' : 'Hide Topics';
+}
 
 function resizeComposer() {
   input.style.height = 'auto';
@@ -1169,6 +1289,15 @@ function loadChat(id) {
 function ensureActiveChat(firstQuestion) {
   if (activeChatId) { const existing = chats.find((c) => c.id === activeChatId); if (existing) return existing; }
   const title = firstQuestion.trim().slice(0, 38) + (firstQuestion.trim().length > 38 ? '…' : '');
+  const normTitle = title.toLowerCase();
+  const duplicateIndex = chats.findIndex((c) => (c.title || '').toLowerCase() === normTitle);
+  if (duplicateIndex !== -1) {
+    const [existingDup] = chats.splice(duplicateIndex, 1);
+    existingDup.messages = [];
+    chats.unshift(existingDup);
+    activeChatId = existingDup.id;
+    return existingDup;
+  }
   const newChat = { id: Date.now().toString(), title, messages: [] };
   chats.unshift(newChat); chats = chats.slice(0, 3); activeChatId = newChat.id; return newChat;
 }
@@ -1479,6 +1608,10 @@ async function ask(q) {
     sendBtn.disabled = false; sendBtn.textContent = 'Ask Islamic GPT'; chatEl.scrollTop = chatEl.scrollHeight;
   }
 }
+
+exploreToggleBtn.addEventListener('click', () => {
+  setExploreCollapsed(!exploreShelf.classList.contains('collapsed'));
+});
 
 input.addEventListener('input', resizeComposer);
 input.addEventListener('keydown', (e) => {
