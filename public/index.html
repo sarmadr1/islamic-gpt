@@ -714,7 +714,7 @@
           <div class="card-sub">Ten promised Paradise</div>
         </button>
         <button type="button" class="card teal" id="companionsCardBtn">
-          <div class="card-title">Companions (PBUH)</div>
+          <div class="card-title">Companions (RA)</div>
           <div class="card-sub">Sahabah key points</div>
         </button>
       </section>
@@ -1535,7 +1535,7 @@ async function goNextAsharah() {
   try {
     const seen = asharahDeck.map(c => c.name.split('(')[0].trim()).join(', ');
     const raw = await callAI(`Clearly state that the Asharah Mubasharah narration names 10 companions, then give ONE other major Sahabi/Sahabiyah NOT in: ${seen}. ${ACCURACY_RULE}\nExact format:\nName: <name>\nRole: <short role>\n1. <major fact/battle/sacrifice>\n2. <major fact/battle/sacrifice>\n3. <major fact/battle/sacrifice>\n4. <major fact/battle/sacrifice>\n5. <major fact/battle/sacrifice>\nSource: <Sihah Sittah ref + note on 10-companion narration>\nLesson: <clear takeaway>`);
-    const card = parsePointsCard(raw, { role: 'Companion (PBUH)', source: 'Asharah narration is 10; see Sihah Sittah', takeaway: 'Follow righteous companions.' });
+    const card = parsePointsCard(raw, { role: 'Companion (RA)', source: 'Asharah narration is 10; see Sihah Sittah', takeaway: 'Follow righteous companions.' });
     if (!card) throw new Error('Could not parse companion card.');
     asharahDeck.push(card); asharahIndex = asharahDeck.length - 1; renderAsharah();
   } catch (err) { renderAsharah(); bubble('Could not load the next companion: ' + err.message, 'bot'); }
@@ -1545,11 +1545,11 @@ async function goNextAsharah() {
 /* 6. Companions of Prophet Muhammad (PBUH) */
 function renderCompanion(loadingMsg = '') {
   const box = ensureModuleBox('theme-teal');
-  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Companions (PBUH)</span><span class="module-meta">Companion #${companionIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
+  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Companions (RA)</span><span class="module-meta">Companion #${companionIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
   const c = companionsDeck[companionIndex];
   box.innerHTML = `
     <div class="module-top">
-      <span class="module-pill">Companions (PBUH)</span>
+      <span class="module-pill">Companions (RA)</span>
       <span class="module-meta">Companion #${companionIndex + 1} · ${escapeHtml(c.role)}${c.isAI ? ' <span class="ai-badge">Live</span>' : ''}</span>
     </div>
     <div class="module-title">${escapeHtml(c.name)}</div>
@@ -1571,7 +1571,7 @@ async function goNextCompanion() {
   try {
     const seen = companionsDeck.map(c => c.name.split('(')[0].trim()).join(', ');
     const raw = await callAI(`Give ONE Companion (Sahabi or Sahabiyah) of Prophet Muhammad (PBUH) NOT in: ${seen}. ${ACCURACY_RULE}\nExact format:\nName: <name>\nRole: <short role>\n1. <major fact/battle/sacrifice>\n2. <major fact/battle/sacrifice>\n3. <major fact/battle/sacrifice>\n4. <major fact/battle/sacrifice>\n5. <major fact/battle/sacrifice>\nSource: <Quran/Sihah Sittah ref, or note honestly if uncertain>\nLesson: <clear takeaway>`);
-    const card = parsePointsCard(raw, { role: 'Companion (PBUH)', source: 'Sihah Sittah', takeaway: 'Learn from the Sahabah.' });
+    const card = parsePointsCard(raw, { role: 'Companion (RA)', source: 'Sihah Sittah', takeaway: 'Learn from the Sahabah.' });
     if (!card) throw new Error('Could not parse Companion card.');
     companionsDeck.push(card); companionIndex = companionsDeck.length - 1; renderCompanion();
   } catch (err) { renderCompanion(); bubble('Could not load the next Companion: ' + err.message, 'bot'); }
