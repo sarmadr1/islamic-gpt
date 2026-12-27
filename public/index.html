@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -107,6 +107,8 @@
     border-radius: var(--radius);
     padding: 16px;
     box-shadow: 0 8px 24px rgba(11, 93, 68, 0.06);
+    position: sticky;
+    top: 20px;
   }
 
   .new-chat-btn {
@@ -220,18 +222,6 @@
   .hero { text-align: center; margin-bottom: 20px; }
   .hero h1 { font-size: clamp(26px, 4.5vw, 38px); margin: 0 0 6px; color: var(--emerald-dark); letter-spacing: -0.3px; }
   .hero p { color: var(--muted); margin: 0; font-size: 15.5px; }
-
-  .hero-meta {
-    display: inline-block;
-    margin-top: 10px;
-    padding: 5px 14px;
-    border-radius: 99px;
-    background: var(--emerald-soft);
-    color: var(--emerald-dark);
-    font-size: 12.5px;
-    font-weight: 600;
-    border: 1px solid #cce3d8;
-  }
 
   .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
 
@@ -488,9 +478,9 @@
 
   .loading-note { font-size: 13.5px; color: var(--muted); padding: 12px 0; font-weight: 600; }
 
-  .composer { display: flex; gap: 10px; padding: 14px; border-top: 1px solid var(--border); background: var(--surface); }
+  .composer { display: flex; flex-wrap: wrap; gap: 10px; padding: 14px; border-top: 1px solid var(--border); background: var(--surface); }
   textarea {
-    resize: vertical;
+    resize: none;
     min-height: 50px;
     max-height: 130px;
     flex: 1;
@@ -519,12 +509,20 @@
   .send-btn:hover { background: var(--emerald-dark); }
   .send-btn:disabled { opacity: 0.6; cursor: wait; }
 
+  .composer-hint {
+    width: 100%;
+    font-size: 11.5px;
+    color: var(--muted);
+    padding-left: 2px;
+  }
+
   .note { text-align: center; color: var(--muted); font-size: 12px; line-height: 1.5; margin: 16px auto 0; max-width: 720px; }
   footer { text-align: center; padding: 24px 18px 30px; color: var(--muted); font-size: 12.5px; }
   footer strong { color: var(--emerald-dark); }
 
   @media (max-width: 860px) {
     .layout { grid-template-columns: 1fr; }
+    .sidebar { position: static; }
     .cards { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 560px) {
@@ -574,7 +572,6 @@
     <section class="hero">
       <h1>Assalamu Alaikum!</h1>
       <p>Clear, accurate, and complete Islamic learning—backed by the Quran and Sihah Sittah.</p>
-      <div class="hero-meta">Built by Shaykh Abdullah • Year 3 Penguin Class • Age 8</div>
     </section>
 
     <section class="cards" aria-label="Learning topics">
@@ -616,6 +613,7 @@
       <form class="composer" id="form">
         <textarea id="question" placeholder="Ask a question about Islam..." aria-label="Your question" required></textarea>
         <button class="send-btn" id="send" type="submit">Ask Islamic GPT</button>
+        <div class="composer-hint">Enter to send &middot; Shift+Enter for new line</div>
       </form>
     </section>
 
@@ -1051,6 +1049,11 @@ let companionIndex = 0;
 let moduleBoxEl = null;
 let isLoadingDynamic = false;
 
+function resizeComposer() {
+  input.style.height = 'auto';
+  input.style.height = Math.min(input.scrollHeight, 130) + 'px';
+}
+
 function escapeHtml(str) {
   return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
@@ -1378,6 +1381,7 @@ function renderAsharah(loadingMsg = '') {
   const box = ensureModuleBox('theme-plum');
   if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Asharah Mubasharah</span><span class="module-meta">Companion #${asharahIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
   const c = asharahDeck[asharahIndex];
+  const nextLabel = asharahIndex >= 9 ? 'Next Sahabi →' : 'Next Companion →';
   box.innerHTML = `
     <div class="module-top">
       <span class="module-pill">Asharah Mubasharah</span>
@@ -1388,7 +1392,7 @@ function renderAsharah(loadingMsg = '') {
     <div class="module-callout"><strong>Source Note:</strong> ${escapeHtml(c.source)}<br><strong>Key Lesson:</strong> ${escapeHtml(c.takeaway)}</div>
     <div class="module-actions">
       <button type="button" class="module-btn secondary" id="asharahBackBtn" ${asharahIndex === 0 ? 'disabled' : ''}>← Back</button>
-      <button type="button" class="module-btn" id="asharahNextBtn">Next Companion →</button>
+      <button type="button" class="module-btn" id="asharahNextBtn">${nextLabel}</button>
     </div>
   `;
   document.getElementById('asharahBackBtn').addEventListener('click', () => { if (asharahIndex > 0) { asharahIndex -= 1; renderAsharah(); } });
@@ -1450,7 +1454,9 @@ async function ask(q) {
   const currentChat = ensureActiveChat(question);
   currentChat.messages.push({ role: 'user', content: question });
   saveChats(); renderRecent();
-  bubble(question, 'user'); input.value = '';
+  bubble(question, 'user');
+  input.value = '';
+  resizeComposer();
   sendBtn.disabled = true; sendBtn.textContent = 'Thinking…';
   const wait = bubble('Thinking of a careful, complete answer…', 'bot');
   try {
@@ -1474,6 +1480,13 @@ async function ask(q) {
   }
 }
 
+input.addEventListener('input', resizeComposer);
+input.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    if (!sendBtn.disabled && input.value.trim()) form.requestSubmit();
+  }
+});
 form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
 newChatBtn.addEventListener('click', startNewChat);
 clearAllChatsBtn.addEventListener('click', clearAllChats);
