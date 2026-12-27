@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Islamic GPT | Ask • Learn • Discover Islam</title>
+<style>
+  :root {
+    --emerald: #0b5d44;
+    --emerald-dark: #073d31;
+    --emerald-soft: #eaf5f0;
+    --gold: #e6b84c;
+    --gold-soft: #fff8e6;
+    --gold-border: #edd38b;
+    --sky: #3b9dd8;
+    --sky-soft: #edf7fd;
+    --sky-border: #b8ddf5;
+    --pink: #e2789e;
+    --pink-soft: #fdf0f5;
+    --pink-border: #f3c4d6;
+    --plum: #6c5ce7;
+    --plum-soft: #f2f0ff;
+    --plum-border: #d2cbfc;
+    --teal: #148f85;
+    --teal-soft: #e9f8f7;
+    --teal-border: #b7e6e2;
+    --bg: #f6f8f7;
+    --surface: #ffffff;
+    --ink: #17332b;
+    --muted: #5a6e67;
+    --border: #dfe7e3;
+    --radius: 18px;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  header {
+    background: linear-gradient(135deg, var(--emerald-dark) 0%, var(--emerald) 100%);
+    color: #fff;
+    padding: 16px 22px;
+    border-bottom: 4px solid var(--gold);
+  }
+
+  .nav {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand-wrap { display: flex; align-items: center; gap: 12px; }
+
+  .brand-badge {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: var(--gold);
+    color: var(--emerald-dark);
+    font-weight: 900;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .brand { font-weight: 800; font-size: 22px; letter-spacing: 0.2px; line-height: 1.15; }
+  .tag { font-size: 12px; color: #f4e6be; margin-top: 2px; letter-spacing: 0.3px; }
+
+  .credit-pill {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(230, 184, 76, 0.55);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 99px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+  }
+  .credit-pill span { color: var(--gold); }
+
+  .layout {
+    max-width: 1120px;
+    margin: 28px auto;
+    padding: 0 18px;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 22px;
+    align-items: start;
+  }
+
+  .sidebar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(11, 93, 68, 0.06);
+  }
+
+  .new-chat-btn {
+    width: 100%;
+    border: 0;
+    background: linear-gradient(135deg, var(--emerald) 0%, #117a5a 100%);
+    color: #fff;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(11, 93, 68, 0.22);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+  .new-chat-btn:hover { opacity: 0.94; transform: translateY(-1px); }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 18px 4px 10px;
+  }
+
+  .sidebar-title {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .clear-all-btn {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+  .clear-all-btn:hover { color: #7c2448; text-decoration: underline; }
+
+  .recent-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .recent-row { display: flex; align-items: center; gap: 6px; }
+  .recent-row .recent-item { flex: 1; min-width: 0; }
+
+  .recent-item {
+    width: 100%;
+    text-align: left;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .recent-item:hover, .recent-item.active {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: var(--emerald-dark);
+    font-weight: 600;
+  }
+
+  .recent-del {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--muted);
+    width: 34px;
+    height: 36px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .recent-del:hover {
+    background: var(--pink-soft);
+    border-color: var(--pink);
+    color: #7c2448;
+  }
+
+  .recent-empty { font-size: 12.5px; color: var(--muted); padding: 6px 4px; margin: 0; }
+
+  .sidebar-note {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    font-size: 12px;
+    color: #5a4919;
+  }
+  .sidebar-note strong { display: block; color: var(--emerald-dark); margin-bottom: 2px; }
+
+  main { min-width: 0; }
+  .hero { text-align: center; margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(26px, 4.5vw, 38px); margin: 0 0 6px; color: var(--emerald-dark); letter-spacing: -0.3px; }
+  .hero p { color: var(--muted); margin: 0; font-size: 15.5px; }
+
+  .hero-meta {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    font-size: 12.5px;
+    font-weight: 600;
+    border: 1px solid #cce3d8;
+  }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+
+  .card {
+    border-radius: 16px;
+    padding: 14px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    border: 1px solid transparent;
+    transition: transform 0.14s ease, box-shadow 0.14s ease;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.06); }
+  .card-title { font-weight: 800; font-size: 14.5px; margin-bottom: 3px; }
+  .card-sub { font-size: 12px; opacity: 0.85; }
+
+  .card.emerald { background: var(--emerald-soft); border-color: #b7decb; color: var(--emerald-dark); }
+  .card.gold { background: var(--gold-soft); border-color: var(--gold-border); color: #5c4309; }
+  .card.sky { background: var(--sky-soft); border-color: var(--sky-border); color: #164e73; }
+  .card.pink { background: var(--pink-soft); border-color: var(--pink-border); color: #7c2448; }
+  .card.plum { background: var(--plum-soft); border-color: var(--plum-border); color: #3c2f9c; }
+  .card.teal { background: var(--teal-soft); border-color: var(--teal-border); color: #0e5c55; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 0 0 18px; }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 99px;
+    padding: 7px 14px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .chip:hover { background: var(--sky-soft); border-color: var(--sky); color: #164e73; }
+
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    box-shadow: 0 12px 32px rgba(11, 93, 68, 0.08);
+    overflow: hidden;
+  }
+
+  .chat {
+    min-height: 320px;
+    max-height: 62vh;
+    overflow-y: auto;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    background: #fcfdfd;
+  }
+
+  .msg { max-width: 88%; padding: 14px 18px; border-radius: 18px; line-height: 1.62; font-size: 14.5px; word-wrap: break-word; }
+  .bot { background: var(--emerald-soft); color: var(--ink); align-self: flex-start; border: 1px solid #d2e7dc; border-bottom-left-radius: 6px; }
+  .user { background: var(--emerald); color: #fff; align-self: flex-end; border-bottom-right-radius: 6px; white-space: pre-wrap; }
+
+  .bot p { margin: 0 0 10px; }
+  .bot p:last-child { margin-bottom: 0; }
+  .bot h3 { margin: 12px 0 6px; font-size: 15.5px; color: var(--emerald-dark); }
+  .bot h3:first-child { margin-top: 0; }
+
+  .bot ul, .bot ol { margin: 6px 0 12px; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .bot ol { counter-reset: item; }
+  .bot ol li {
+    counter-increment: item;
+    background: var(--surface);
+    border: 1px solid #cfe3d8;
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    padding: 10px 12px 10px 42px;
+    position: relative;
+  }
+  .bot ol li::before {
+    content: counter(item);
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+    background: var(--emerald);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .bot ul li {
+    background: var(--surface);
+    border: 1px solid #d5e6f2;
+    border-left: 4px solid var(--sky);
+    border-radius: 12px;
+    padding: 9px 12px 9px 26px;
+    position: relative;
+  }
+  .bot ul li::before { content: ""; position: absolute; left: 12px; top: 16px; width: 7px; height: 7px; border-radius: 99px; background: var(--sky); }
+  .bot blockquote {
+    margin: 10px 0;
+    padding: 10px 14px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    color: #554212;
+    font-size: 13.5px;
+  }
+  .bot strong { color: var(--emerald-dark); }
+
+  .module-box {
+    width: 100%;
+    max-width: 700px;
+    align-self: flex-start;
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+    box-shadow: 0 8px 20px rgba(11, 93, 68, 0.07);
+  }
+  .module-box.theme-emerald { border-color: #9fd0b9; }
+  .module-box.theme-gold { border-color: var(--gold-border); }
+  .module-box.theme-sky { border-color: var(--sky-border); }
+  .module-box.theme-pink { border-color: var(--pink-border); }
+  .module-box.theme-plum { border-color: var(--plum-border); }
+  .module-box.theme-teal { border-color: var(--teal-border); }
+
+  .module-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .module-pill { padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700; }
+
+  .theme-emerald .module-pill { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid #b7decb; }
+  .theme-gold .module-pill { background: var(--gold-soft); color: #5c4309; border: 1px solid var(--gold-border); }
+  .theme-sky .module-pill { background: var(--sky-soft); color: #164e73; border: 1px solid var(--sky-border); }
+  .theme-pink .module-pill { background: var(--pink-soft); color: #7c2448; border: 1px solid var(--pink-border); }
+  .theme-plum .module-pill { background: var(--plum-soft); color: #3c2f9c; border: 1px solid var(--plum-border); }
+  .theme-teal .module-pill { background: var(--teal-soft); color: #0e5c55; border: 1px solid var(--teal-border); }
+
+  .module-meta {
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .ai-badge {
+    background: var(--sky-soft);
+    color: #164e73;
+    border: 1px solid var(--sky-border);
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+
+  .module-title { font-size: 17px; font-weight: 800; color: var(--emerald-dark); margin: 4px 0 12px; }
+
+  .module-points { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: point; }
+  .module-points li {
+    counter-increment: point;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--emerald);
+    border-radius: 12px;
+    padding: 10px 12px 10px 40px;
+    position: relative;
+    font-size: 14px;
+  }
+  .theme-sky .module-points li { border-left-color: var(--sky); }
+  .theme-pink .module-points li { border-left-color: var(--pink); }
+  .theme-plum .module-points li { border-left-color: var(--plum); }
+  .theme-teal .module-points li { border-left-color: var(--teal); }
+  .theme-emerald .module-points li { border-left-color: var(--emerald); }
+
+  .module-points li::before {
+    content: counter(point);
+    position: absolute;
+    left: 11px;
+    top: 10px;
+    width: 22px;
+    height: 22px;
+    border-radius: 99px;
+    background: var(--emerald);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .theme-sky .module-points li::before { background: var(--sky); }
+  .theme-pink .module-points li::before { background: var(--pink); }
+  .theme-plum .module-points li::before { background: var(--plum); }
+  .theme-teal .module-points li::before { background: var(--teal); }
+
+  .module-callout {
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    color: #554212;
+    margin-bottom: 12px;
+  }
+
+  .quiz-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .quiz-opt {
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 12px 14px;
+    border-radius: 14px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.1s ease;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--emerald); background: var(--emerald-soft); transform: translateY(-1px); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--pink-soft); border-color: var(--pink); color: #7c2448; }
+
+  .quiz-feedback { margin-top: 12px; padding: 11px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600; }
+  .quiz-feedback.ok { background: var(--emerald-soft); border: 1px solid #b7decb; color: var(--emerald-dark); }
+  .quiz-feedback.retry { background: var(--pink-soft); border: 1px solid var(--pink-border); color: #7c2448; }
+
+  .module-actions { margin-top: 12px; display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; }
+  .module-btn {
+    border: 0;
+    background: var(--emerald);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, opacity 0.15s ease;
+  }
+  .module-btn:hover:not(:disabled) { background: var(--emerald-dark); }
+  .module-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .module-btn.secondary { background: var(--bg); color: var(--ink); border: 1.5px solid var(--border); }
+  .module-btn.secondary:hover:not(:disabled) { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-dark); }
+
+  .loading-note { font-size: 13.5px; color: var(--muted); padding: 12px 0; font-weight: 600; }
+
+  .composer { display: flex; gap: 10px; padding: 14px; border-top: 1px solid var(--border); background: var(--surface); }
+  textarea {
+    resize: vertical;
+    min-height: 50px;
+    max-height: 130px;
+    flex: 1;
+    border: 1px solid #cfdcd6;
+    border-radius: 14px;
+    padding: 13px 15px;
+    font: inherit;
+    font-size: 14.5px;
+    color: var(--ink);
+    outline-color: var(--emerald);
+    background: #fbfcfc;
+  }
+  .send-btn {
+    border: 0;
+    background: var(--emerald);
+    color: #fff;
+    padding: 0 22px;
+    border-radius: 14px;
+    font: inherit;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+    white-space: nowrap;
+  }
+  .send-btn:hover { background: var(--emerald-dark); }
+  .send-btn:disabled { opacity: 0.6; cursor: wait; }
+
+  .note { text-align: center; color: var(--muted); font-size: 12px; line-height: 1.5; margin: 16px auto 0; max-width: 720px; }
+  footer { text-align: center; padding: 24px 18px 30px; color: var(--muted); font-size: 12.5px; }
+  footer strong { color: var(--emerald-dark); }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .cards { grid-template-columns: 1fr; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .composer { flex-direction: column; }
+    .send-btn { padding: 14px; }
+    .msg { max-width: 94%; }
+    .credit-pill { width: 100%; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand-wrap">
+      <div class="brand-badge" aria-hidden="true">IG</div>
+      <div>
+        <div class="brand">Islamic GPT</div>
+        <div class="tag">Ask • Learn • Discover Islam</div>
+      </div>
+    </div>
+    <div class="credit-pill">Built by <span>Shaykh Abdullah</span> • Year 3 Penguin Class • Age 8</div>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="sidebar" aria-label="Chat navigation">
+    <button type="button" class="new-chat-btn" id="newChatBtn">+ New Chat</button>
+
+    <div class="sidebar-head">
+      <div class="sidebar-title">Recent Chats (Last 3)</div>
+      <button type="button" class="clear-all-btn" id="clearAllChatsBtn">Clear all</button>
+    </div>
+    <div class="recent-list" id="recentList">
+      <p class="recent-empty">Your last 3 chats will appear here.</p>
+    </div>
+
+    <div class="sidebar-note">
+      <strong>Safe &amp; Accurate Learning</strong>
+      Clear enough for kids, complete enough for real learning—no major historical facts hidden or skipped.
+    </div>
+  </aside>
+
+  <main>
+    <section class="hero">
+      <h1>Assalamu Alaikum!</h1>
+      <p>Clear, accurate, and complete Islamic learning—backed by the Quran and Sihah Sittah.</p>
+      <div class="hero-meta">Built by Shaykh Abdullah • Year 3 Penguin Class • Age 8</div>
+    </section>
+
+    <section class="cards" aria-label="Learning topics">
+      <button type="button" class="card emerald" id="quranCardBtn">
+        <div class="card-title">Quran Corner</div>
+        <div class="card-sub">Explore its teachings</div>
+      </button>
+      <button type="button" class="card gold" id="quizCardBtn">
+        <div class="card-title">Daily Quiz</div>
+        <div class="card-sub">One-by-one choices</div>
+      </button>
+      <button type="button" class="card sky" id="prophetsCardBtn">
+        <div class="card-title">Prophets</div>
+        <div class="card-sub">Discover their stories</div>
+      </button>
+      <button type="button" class="card pink" id="duasCardBtn">
+        <div class="card-title">Daily Duas</div>
+        <div class="card-sub">Learn and remember</div>
+      </button>
+      <button type="button" class="card plum" id="asharahCardBtn">
+        <div class="card-title">Asharah Mubasharah</div>
+        <div class="card-sub">Ten promised Paradise</div>
+      </button>
+      <button type="button" class="card teal" id="companionsCardBtn">
+        <div class="card-title">Companions (PBUH)</div>
+        <div class="card-sub">Sahabah key points</div>
+      </button>
+    </section>
+
+    <div class="chips" aria-label="Quick questions">
+      <button type="button" class="chip" data-q="What are the five pillars of Islam?">Five pillars of Islam</button>
+      <button type="button" class="chip" data-q="What are the five daily prayers?">Daily prayers</button>
+      <button type="button" class="chip" data-q="What is Ramadan?">Ramadan</button>
+      <button type="button" class="chip" data-q="Tell me about Prophet Muhammad (peace be upon him) with all major historical facts.">Prophet Muhammad (PBUH)</button>
+    </div>
+
+    <section class="panel" aria-label="Chat window">
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form class="composer" id="form">
+        <textarea id="question" placeholder="Ask a question about Islam..." aria-label="Your question" required></textarea>
+        <button class="send-btn" id="send" type="submit">Ask Islamic GPT</button>
+      </form>
+    </section>
+
+    <p class="note">
+      Islamic GPT is an AI learning assistant, not a qualified Islamic scholar. It can make mistakes.
+      Please verify religious references and consult a trusted, qualified scholar for personal rulings.
+    </p>
+  </main>
+</div>
+
+<footer>
+  © <span id="year"></span> <strong>Islamic GPT</strong> · Built by <strong>Shaykh Abdullah</strong> (Year 3 • Penguin Class • Age 8) · Made for learning about Islam
+</footer>
+
+<script>
+const STORAGE_KEY = 'islamic_gpt_recent_chats_v1';
+const WELCOME_MSG = 'Assalamu Alaikum! I am Islamic GPT. Pick any learning card above to explore one by one with **← Back** and **Next →**, or ask a question below. All cards are written clearly for kids without hiding or skipping important historical facts.';
+
+const ACCURACY_RULE =
+  'Write in clear, direct English suitable for a curious 8-year-old and family, but DO NOT oversimplify, soften, or hide ANY major historical fact, miracle, battle, trial, sacrifice, or turning point. ' +
+  'Every point must be factually accurate and grounded in the Quran and Sihah Sittah (Six Books). If a specific citation or detail is uncertain or debated, state so honestly.';
+
+const STARTER_QUIZ = [
+  {
+    q: 'How many daily obligatory prayers (Salah) do Muslims perform each day?',
+    options: ['3 prayers', '5 prayers', '7 prayers', '15 prayers'],
+    answerIndex: 1,
+    note: 'Muslims perform 5 obligatory prayers daily: Fajr, Dhuhr, Asr, Maghrib, and Isha, ordained during the Night Journey (Isra wal-Mi’raj) (Sahih al-Bukhari & Sahih Muslim).'
+  },
+  {
+    q: 'When Prophet Ibrahim (AS) was thrown into a blazing fire after breaking the idols, what did Allah command the fire?',
+    options: ['Turn to water', 'Burn only his clothes', 'Be coolness and safety', 'Disappear into smoke'],
+    answerIndex: 2,
+    note: 'Allah commanded: "O fire, be coolness and safety upon Ibrahim" (Quran 21:69).'
+  },
+  {
+    q: 'Which holy book was revealed to Prophet Muhammad (peace be upon him) over roughly 23 years?',
+    options: ['Torah', 'Injeel', 'Quran', 'Zabur'],
+    answerIndex: 2,
+    note: 'The Quran began being revealed in the Cave of Hira during Ramadan through Angel Jibreel (Quran 2:185; Sahih al-Bukhari).'
+  },
+  {
+    q: 'Who led the compilation of unified written copies of the Quran during his caliphate?',
+    options: ['Uthman ibn Affan', 'Bilal ibn Rabah', 'Abu Hurairah', 'Khalid ibn al-Walid'],
+    answerIndex: 0,
+    note: 'Uthman ibn Affan (may Allah be pleased with him) standardized the Quranic copies to prevent recitation differences (Sahih al-Bukhari).'
+  },
+  {
+    q: 'Which Prophet’s army could not stop him when Allah parted the sea to save the Children of Israel?',
+    options: ['Pharaoh (Fir’awn)', 'Nimrod', 'Abu Jahl', 'Goliath (Jalut)'],
+    answerIndex: 0,
+    note: 'Allah parted the sea for Prophet Musa (AS) and the believers, then drowned Pharaoh and his pursuing army (Quran 26:63-66).'
+  }
+];
+
+const STARTER_QURAN = [
+  {
+    title: 'Surah Al-Fatihah — The Opening',
+    ref: 'Quran 1:1-7',
+    points: [
+      'Known as Umm al-Kitab (Mother of the Book), it is mandatory in every unit (rakah) of Salah (Sahih al-Bukhari).',
+      'It establishes praise for Allah alone as Lord of all worlds (Rabb al-Alamin).',
+      'It highlights Allah’s mercy (Ar-Rahman, Ar-Rahim) alongside accountability on the Day of Judgment.',
+      'It declares pure monotheism: "You alone we worship, and You alone we ask for help."',
+      'It asks to be guided to the straight path of those blessed by Allah—not those who earn anger or go astray.'
+    ],
+    takeaway: 'Surah Al-Fatihah summarizes the entire core of Islam: Tawhid, mercy, accountability, and guidance.'
+  },
+  {
+    title: 'Surah Al-Ikhlas — Pure Monotheism',
+    ref: 'Quran 112:1-4',
+    points: [
+      'Revealed in response to people asking Prophet Muhammad (PBUH) to describe Allah’s lineage (Jami at-Tirmidhi).',
+      'Declares Allah is One (Ahad) and Eternal/Self-Sufficient (As-Samad)—everything depends on Him.',
+      'Explicitly rejects any claim that Allah gave birth or was born ("Lam yalid wa lam yulad").',
+      'States that nothing in existence is comparable or equal to Allah.',
+      'The Prophet (PBUH) stated it is equal in reward/meaning to one-third of the Quran (Sahih al-Bukhari & Muslim).'
+    ],
+    takeaway: 'Memorize it and understand clearly how it defines Allah’s absolute oneness.'
+  },
+  {
+    title: 'Surah Al-Asr — The Test of Time',
+    ref: 'Quran 103:1-3',
+    points: [
+      'Allah swears an oath by time (Al-Asr) to emphasize how quickly human life passes.',
+      'It states plainly that humanity as a whole is in loss—except those who meet four conditions.',
+      'First and second: genuine faith (Iman) and righteous actions (Amal Salih).',
+      'Third and fourth: advising one another to truth (Haqq) and advising one another to patience (Sabr).',
+      'Imam ash-Shafi’i remarked that if Allah had revealed only this surah as proof, it would have sufficed.'
+    ],
+    takeaway: 'Success requires both personal faith/action and helping others hold onto truth and patience.'
+  }
+];
+
+const STARTER_PROPHETS = [
+  {
+    name: 'Prophet Adam (peace be upon him)',
+    role: 'First Human & First Prophet',
+    source: 'Quran 2:30-38, 3:59, 7:11-25',
+    points: [
+      'Allah created Adam directly from clay with His own hands as the first human being and khalifah (steward) on earth.',
+      'Allah taught him the names of all things and commanded the angels to prostrate in respect to him; all obeyed except Iblis (Satan), who refused out of arrogance and was expelled.',
+      'Iblis deceived Adam and Hawwa (Eve) into eating from the forbidden tree, resulting in their descent from Paradise to earth.',
+      'Unlike Iblis—who blamed others and stayed arrogant—Adam immediately repented with the words taught by Allah (Quran 7:23), and Allah forgave him.',
+      'His story establishes human free will, Satan’s open enmity, and the rule that sincere repentance (Tawbah) brings Allah’s forgiveness.'
+    ],
+    takeaway: 'Own up to mistakes and repent sincerely instead of making arrogant excuses like Iblis.'
+  },
+  {
+    name: 'Prophet Nuh / Noah (peace be upon him)',
+    role: 'Messenger of Unyielding Patience',
+    source: 'Quran 11:25-48, 29:14, 71:1-28',
+    points: [
+      'Sent to a people who worshipped righteous ancestors as idols (Wadd, Suwa, Yaghuth, Ya’uq, and Nasr) and preached among them for 950 years (Quran 29:14).',
+      'Most of his people mocked, threatened, and rejected him, and only a small group of humble believers followed him.',
+      'Allah commanded him to build a massive Ark on dry land and gather believers and pairs of animals.',
+      'When the Great Flood struck, water gushed from the earth and poured from the sky; Nuh’s own disbelieving son refused to board and drowned alongside his disbelieving wife.',
+      'The Ark came to rest on Mount Judi, showing that family ties cannot override faith and obedience to Allah.'
+    ],
+    takeaway: 'Stand firm with truth for as long as it takes; salvation belongs to those who obey Allah.'
+  },
+  {
+    name: 'Prophet Ibrahim / Abraham (peace be upon him)',
+    role: 'Khalilullah (Friend of Allah)',
+    source: 'Quran 2:124-129, 21:51-70, 37:102-107',
+    points: [
+      'He challenged his idol-making father Azar and people, entered their temple while they were away, smashed all the idols except the largest one, and hung the axe on it to expose their helplessness (Quran 21:57-63).',
+      'Outraged, the leaders threw him into a blazing fire—but Allah commanded the fire: "Be coolness and safety upon Ibrahim" (Quran 21:69), saving him completely unharmed.',
+      'He debated the arrogant ruler Nimrod, who claimed power over life and death, by challenging him to make the sun rise from the west, leaving Nimrod speechless (Quran 2:258).',
+      'Allah tested him with a vision commanding him to sacrifice his son Ismail (AS). Both submitted fully to Allah’s command; right as Ibrahim was ready to execute it, Allah stopped him and ransomed Ismail with a great sacrifice (a ram) (Quran 37:102-107).',
+      'Together with Ismail (AS), he raised the foundations of the Kaaba in Makkah, and Muslims commemorate his family’s sacrifices every year during Hajj and Eid al-Adha.'
+    ],
+    takeaway: 'True faith means exposing falsehood with courage and submitting to Allah’s command in the hardest tests.'
+  },
+  {
+    name: 'Prophet Musa / Moses (peace be upon him)',
+    role: 'Kalimullah (He Who Spoke to Allah)',
+    source: 'Quran 20:9-98, 26:10-68, 28:3-42',
+    points: [
+      'Pharaoh (Fir’awn) was slaughtering baby boys of the Children of Israel; Allah inspired Musa’s mother to float him in a chest on the Nile, where he was raised inside Pharaoh’s own palace.',
+      'After accidentally killing an Egyptian while defending an Israelite, Musa fled to Madyan for years; on his return, Allah spoke directly to him at the burning bush and gave him his staff and shining hand miracles.',
+      'With his brother Harun (AS), Musa confronted Pharaoh, whose magicians threw down ropes—Musa’s staff swallowed them, causing the magicians to immediately fall in prostration and believe despite Pharaoh’s threats of crucifixion.',
+      'When Pharaoh pursued the escaping Israelites, Allah parted the sea for Musa and the believers, then drowned Pharaoh and his army.',
+      'At Mount Sinai, Musa received the Torah; meanwhile, Samiri tricked some Israelites into worshipping a golden calf, which Musa fiercely corrected upon returning.'
+    ],
+    takeaway: 'Even the strongest earthly tyrant is powerless before Allah’s decree.'
+  },
+  {
+    name: 'Prophet Muhammad (peace be upon him)',
+    role: 'Final Prophet & Mercy to the Worlds',
+    source: 'Quran 21:107, 33:40 & Sahih al-Bukhari / Muslim',
+    points: [
+      'Born in Makkah in the Year of the Elephant (c. 570 CE), orphaned young, and known before prophethood as As-Sadiq al-Amin (the Truthful, the Trustworthy).',
+      'At age 40, Angel Jibreel brought the first revelation (Surah Al-Alaq) in the Cave of Hira; for 13 years in Makkah, he and his companions endured severe torture, boycott, and killing before migrating (Hijrah) to Madinah.',
+      'He led the defense of the Muslim community across decisive battles including Badr, Uhud, and the Trench (Khandaq), and signed the Treaty of Hudaybiyyah.',
+      'After the Quraysh broke the treaty, he entered Makkah peacefully with 10,000 companions, destroyed the 360 idols inside the Kaaba, and declared general amnesty to his former persecutors.',
+      'He delivered the Farewell Sermon declaring all humans equal except in taqwa (God-consciousness), completed the revelation of the Quran, and passed away at age 63 in Madinah.'
+    ],
+    takeaway: 'He combined uncompromising truth and courage with mercy, justice, and complete trustworthiness.'
+  }
+];
+
+const STARTER_DUAS = [
+  {
+    title: 'Before Eating',
+    when: 'Right before a meal',
+    transliteration: 'Bismillah',
+    meaning: 'In the name of Allah.',
+    points: [
+      'Direct command from Prophet Muhammad (PBUH): say Bismillah, eat with your right hand, and eat from what is nearest to you (Sahih al-Bukhari & Muslim).',
+      'If forgotten at the start, say: "Bismillahi awwalahu wa akhirahu" (In the name of Allah at its beginning and its end) (Sunan Abi Dawud & Jami at-Tirmidhi).',
+      'Narrations in Sahih Muslim warn that eating without mentioning Allah’s name invites Shaytan to share in the food’s blessing.'
+    ]
+  },
+  {
+    title: 'After Eating',
+    when: 'When finishing a meal',
+    transliteration: 'Alhamdulillahilladhi at-amana wa saqana wa ja’alana muslimin',
+    meaning: 'All praise is for Allah who fed us, gave us drink, and made us Muslims.',
+    points: [
+      'Recorded in Sunan Abi Dawud and Jami at-Tirmidhi as a prophetic supplication of gratitude.',
+      'Remembers both physical sustenance (food and drink) and spiritual guidance (Islam).',
+      'In Sahih Muslim, Allah is pleased with the servant who praises Him after eating a meal or drinking a drink.'
+    ]
+  },
+  {
+    title: 'Before Sleeping',
+    when: 'When lying down for bed',
+    transliteration: 'Bismika Allahumma amutu wa ahya',
+    meaning: 'In Your name, O Allah, I die (sleep) and I live (wake).',
+    points: [
+      'Directly reported in Sahih al-Bukhari and Sahih Muslim.',
+      'Acknowledges that sleep is a minor form of death where Allah takes the souls temporarily and returns them upon waking (Quran 39:42).',
+      'The Prophet (PBUH) also recited Ayat al-Kursi and the last three Surahs (Al-Ikhlas, Al-Falaq, An-Nas) before sleep.'
+    ]
+  }
+];
+
+const STARTER_ASHARAH = [
+  {
+    name: 'Abu Bakr as-Siddiq (may Allah be pleased with him)',
+    role: '1st Caliph • As-Siddiq',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud (Asharah narration); Sahih al-Bukhari / Muslim',
+    points: [
+      'First adult man to accept Islam; spent huge wealth buying and freeing tortured enslaved Muslims, including Bilal ibn Rabah (RA).',
+      'Immediately believed the Night Journey (Isra wal-Mi’raj) when others mocked it, earning the title As-Siddiq (the Truthful).',
+      'Accompanied Prophet Muhammad (PBUH) during the dangerous Hijrah and hid with him in the Cave of Thawr (Quran 9:40).',
+      'Appointed first Caliph after the Prophet’s (PBUH) passing; kept the Ummah united during the Ridda (apostasy) wars.',
+      'Ordered the first single compiled manuscript of the Quran after many memorizers (huffaz) were martyred at the Battle of Yamama (Sahih al-Bukhari).'
+    ],
+    takeaway: 'Courageous leadership stands firm when everyone else is shaken.'
+  },
+  {
+    name: 'Umar ibn al-Khattab (may Allah be pleased with him)',
+    role: '2nd Caliph • Al-Faruq',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari / Muslim',
+    points: [
+      'Once fiercely opposed Islam before accepting it after hearing Surah Ta-Ha; his conversion strengthened Muslims to pray openly at the Kaaba.',
+      'Migrated openly to Madinah in broad daylight, challenging anyone who dared stop him.',
+      'Served as 2nd Caliph for 10 years, establishing the Hijri calendar, public treasury (Bayt al-Mal), police/night patrols, and courts.',
+      'Personally walked the streets at night carrying food on his back to starving families, refusing special treatment over citizens.',
+      'Martyred while leading the Fajr prayer in the Prophet’s Mosque.'
+    ],
+    takeaway: 'Real justice means holding yourself to the highest standard before anyone else.'
+  },
+  {
+    name: 'Uthman ibn Affan (may Allah be pleased with him)',
+    role: '3rd Caliph • Dhun-Nurayn',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari / Muslim',
+    points: [
+      'Married two daughters of Prophet Muhammad (PBUH) at different times (Ruqayyah and Umm Kulthum), earning the title Dhun-Nurayn (Possessor of Two Lights).',
+      'Purchased the Well of Rumah in Madinah so Muslims could drink freely during drought, and funded hundreds of camels and gear for the Army of Hardship (Tabuk).',
+      'As 3rd Caliph, he commissioned the unified Uthmani codex of the Quran to preserve identical recitation across expanding Muslim lands.',
+      'Known for extreme modesty; the Prophet (PBUH) said even the angels feel shy before Uthman (Sahih Muslim).',
+      'Refused to spill Muslim blood to defend his own house during the rebellion and was martyred while reciting the Quran.'
+    ],
+    takeaway: 'True strength includes modesty, massive generosity, and protecting the unity of the Quran.'
+  },
+  {
+    name: 'Ali ibn Abi Talib (may Allah be pleased with him)',
+    role: '4th Caliph • Cousin & Son-in-Law',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari / Muslim',
+    points: [
+      'Raised in the household of Prophet Muhammad (PBUH) and the first young boy to accept Islam; married the Prophet’s daughter Fatimah (RA).',
+      'Risked his life sleeping in the Prophet’s (PBUH) bed on the night of Hijrah while armed assassins surrounded the house.',
+      'Renowned warrior and standard-bearer in major battles including Badr, Uhud, Khandaq, and Khaybar (Sahih al-Bukhari & Muslim).',
+      'Deep scholar and judge; served as 4th Caliph during difficult civil trials (fitnah) and kept strict fairness.',
+      'Martyred by a Kharijite assassin (Ibn Muljam) while going for Fajr prayer in Kufa.'
+    ],
+    takeaway: 'Pair fearless courage with deep knowledge and humility.'
+  },
+  {
+    name: 'Talhah ibn Ubaydillah (may Allah be pleased with him)',
+    role: 'Living Martyr • Uhud Defender',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari',
+    points: [
+      'One of the earliest eight converts to Islam, beaten and tortured by his own clan for believing.',
+      'At the Battle of Uhud, he shielded Prophet Muhammad (PBUH) with his own body until his hand was paralyzed and he suffered dozens of wounds.',
+      'The Prophet (PBUH) called him "a martyr walking on the earth" (Jami at-Tirmidhi).',
+      'Famously generous; once sold land for a huge sum and gave all of it away before sleeping because keeping it troubled him.',
+      'Killed during the Battle of the Camel.'
+    ],
+    takeaway: 'True loyalty shows up when the danger is real.'
+  },
+  {
+    name: 'Az-Zubayr ibn al-Awwam (may Allah be pleased with him)',
+    role: 'Hawari (Helper) of the Prophet',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari / Muslim',
+    points: [
+      'Converted at a young age and was tortured by his uncle who wrapped him in a mat and blew smoke in his face.',
+      'First Muslim to draw a sword in defense of the Prophet (PBUH) in Makkah.',
+      'The Prophet (PBUH) declared: "Every prophet has a hawari (devoted disciple), and my hawari is Zubayr" (Sahih al-Bukhari & Muslim).',
+      'Fought with extraordinary bravery in Badr, Uhud, Khandaq, and Yarmouk.',
+      'Strictly instructed his son to settle every single debt before dividing his estate.'
+    ],
+    takeaway: 'Courage and honesty in keeping trusts go hand in hand.'
+  },
+  {
+    name: 'Abdur-Rahman ibn Awf (may Allah be pleased with him)',
+    role: 'Generous Merchant & Leader',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari / Muslim',
+    points: [
+      'Arrived in Madinah empty-handed; when his Ansari brother offered half his wealth, he asked only to be shown the marketplace.',
+      'Built immense wealth through honest trade and consistently gave massive caravans (700+ camels) in charity.',
+      'Fought in Badr, Uhud (suffering 20+ wounds and a permanent limp), and every major campaign.',
+      'Was honoured to lead a Fajr prayer behind which Prophet Muhammad (PBUH) himself prayed (Sahih Muslim).',
+      'Played the central role in the Shura committee that chose Uthman ibn Affan (RA) as 3rd Caliph.'
+    ],
+    takeaway: 'Work hard, trade honestly, and let wealth serve others—not control your heart.'
+  },
+  {
+    name: 'Sa’d ibn Abi Waqqas (may Allah be pleased with him)',
+    role: 'First Arrow in Islam',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari / Muslim',
+    points: [
+      'Accepted Islam at age 17; when his mother went on a hunger strike to force him to leave Islam, Allah revealed Quran 31:15 commanding kindness to parents without obeying them in shirk.',
+      'First Muslim to shoot an arrow in defense of Islam.',
+      'At Uhud, the Prophet (PBUH) handed him arrows saying, "Shoot, Sa’d! May my father and mother be ransomed for you" (Sahih al-Bukhari).',
+      'Commander of the decisive victory at Qadisiyyah during Umar’s caliphate and founder of Kufa.',
+      'Known for Duas that were consistently answered by Allah’s permission.'
+    ],
+    takeaway: 'Honour your parents with kindness while never compromising your faith in Allah.'
+  },
+  {
+    name: 'Sa’id ibn Zayd (may Allah be pleased with him)',
+    role: 'Early Convert & Upright Witness',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih Muslim',
+    points: [
+      'Son of Zayd ibn Amr ibn Nufayl, who rejected idolatry before Islam; accepted Islam very early with his wife Fatimah (sister of Umar ibn al-Khattab).',
+      'When Umar stormily arrived to confront them, Sa’id and Fatimah stood firm, sparking Umar’s own conversion.',
+      'Sent by the Prophet (PBUH) on scouting duty during Badr and fought in Uhud, Khandaq, and the conquest of Damascus.',
+      'Famously defended himself against a false land claim by praying against the liar, whose plot was swiftly exposed (Sahih Muslim).',
+      'Lived humbly, avoiding political power and focusing on worship.'
+    ],
+    takeaway: 'Quiet steadfastness and speaking truth can change history.'
+  },
+  {
+    name: 'Abu Ubaydah ibn al-Jarrah (may Allah be pleased with him)',
+    role: 'Amin (Trustee) of the Ummah',
+    source: 'Jami at-Tirmidhi & Sunan Abi Dawud; Sahih al-Bukhari / Muslim',
+    points: [
+      'The Prophet (PBUH) explicitly declared: "Every nation has a trustee, and the trustee of this Ummah is Abu Ubaydah" (Sahih al-Bukhari & Muslim).',
+      'At Uhud, he used his own teeth to pull two iron chain links embedded in the Prophet’s (PBUH) cheek, losing two front teeth in the process.',
+      'Fought with complete devotion even when his own disbelieving father targeted him at Badr (referenced in Quran 58:22).',
+      'Served as commander-in-chief in Greater Syria (Sham), living in a bare room even while leading vast armies.',
+      'Died of the Plague of Emmaus (Amwas), refusing to flee his post.'
+    ],
+    takeaway: 'Trustworthiness is one of the rarest and highest honours in Islam.'
+  }
+];
+
+const STARTER_COMPANIONS = [
+  {
+    name: 'Khadijah bint Khuwaylid (may Allah be pleased with her)',
+    role: 'Mother of the Believers • First Believer',
+    source: 'Sahih al-Bukhari & Sahih Muslim',
+    points: [
+      'Successful, respected merchant in Makkah who hired Muhammad (PBUH) because of his unmatched honesty and later proposed marriage to him.',
+      'First human being to accept Islam; comforted him after his terrifying first encounter with Angel Jibreel in the Cave of Hira.',
+      'Took him to her Christian cousin Waraqah ibn Nawfal, who confirmed he was the final Prophet.',
+      'Spent her entire wealth supporting the persecuted early community and died during the harsh 3-year boycott of Shi’b Abi Talib (Year of Sorrow).',
+      'Allah sent her greetings of peace (Salam) via Jibreel and promised her a house of hollowed pearls in Paradise (Sahih al-Bukhari).'
+    ],
+    takeaway: 'Her courage and steady support carried the entire early mission of Islam.'
+  },
+  {
+    name: 'Aisha bint Abi Bakr (may Allah be pleased with her)',
+    role: 'Mother of the Believers • Major Scholar',
+    source: 'Sahih al-Bukhari, Sahih Muslim & Sihah Sittah',
+    points: [
+      'One of the top narrators of Hadith in Islamic history, passing on over 2,200 narrations preserving the Prophet’s (PBUH) daily life and rulings.',
+      'Falsely accused in the Incident of the Slander (Ifk); Allah Himself revealed verses in Surah An-Nur (24:11-20) clearing her name completely.',
+      'Senior companions regularly consulted her on inheritance law, jurisprudence, medicine, and Arabic poetry.',
+      'The Prophet (PBUH) passed away resting in her lap and is buried in her room.',
+      'Famously summarized the Prophet’s character: "His character was the Quran" (Sahih Muslim).'
+    ],
+    takeaway: 'Ask sharp questions, seek real evidence, and preserve knowledge accurately.'
+  },
+  {
+    name: 'Bilal ibn Rabah (may Allah be pleased with him)',
+    role: 'First Mu’adhin of Islam',
+    source: 'Sahih al-Bukhari & Sahih Muslim',
+    points: [
+      'Enslaved Ethiopian convert brutally tortured by Umayyah ibn Khalaf under the scorching Makkan sun with a massive boulder on his chest.',
+      'Refused to recant his faith, repeating "Ahad! Ahad!" (One! One!) until Abu Bakr (RA) purchased and freed him.',
+      'Chosen by Prophet Muhammad (PBUH) as the first Mu’adhin to call the Adhan.',
+      'Killed Umayyah ibn Khalaf at the Battle of Badr and later climbed onto the Kaaba roof to call the Adhan after Makkah’s conquest.',
+      'The Prophet (PBUH) heard the sound of Bilal’s footsteps in Paradise during his Night Journey (Sahih al-Bukhari & Muslim).'
+    ],
+    takeaway: 'Status and skin colour mean nothing; firm faith under torture raises a person to the highest honour.'
+  },
+  {
+    name: 'Khalid ibn al-Walid (may Allah be pleased with him)',
+    role: 'Sayfullah (Sword of Allah)',
+    source: 'Sahih al-Bukhari & Jami at-Tirmidhi',
+    points: [
+      'Before accepting Islam, his cavalry counter-attack flipped the Battle of Uhud against the Muslims after archers left their post.',
+      'Later accepted Islam voluntarily and immediately fought for it with unmatched tactical genius.',
+      'At the Battle of Mu’tah, after three appointed commanders were martyred, he took command, broke 9 swords fighting, and rescued the outnumbered Muslim army—earning the title "Sword of Allah" (Sayfullah) (Sahih al-Bukhari).',
+      'Led major victories including Yamama and Yarmouk without losing a single battle as commander.',
+      'Died in his bed rather than in battle, reminding people that real victory and death are decreed by Allah alone.'
+    ],
+    takeaway: 'Brilliant strategy matters, but every victory ultimately belongs to Allah.'
+  },
+  {
+    name: 'Anas ibn Malik (may Allah be pleased with him)',
+    role: '10-Year Servant & Narrator',
+    source: 'Sahih al-Bukhari & Sahih Muslim',
+    points: [
+      'Brought at around age 10 by his mother Umm Sulaym to serve Prophet Muhammad (PBUH) after the Hijrah to Madinah.',
+      'Served for 10 full years and testified under oath that the Prophet (PBUH) never once struck him or harshly scolded him for a mistake.',
+      'The Prophet (PBUH) prayed for him to have abundant wealth, many children, and blessings in what Allah gave him (Sahih al-Bukhari & Muslim).',
+      'Over 2,200 Hadiths are recorded through him, capturing exact details of the Prophet’s prayers, battles, and manners.',
+      'Lived to be around 100 years old in Basra as one of the last surviving companions.'
+    ],
+    takeaway: 'Consistent daily service and sharp memory preserve knowledge for generations.'
+  }
+];
+
+const chatEl = document.getElementById('chat');
+const form = document.getElementById('form');
+const input = document.getElementById('question');
+const sendBtn = document.getElementById('send');
+const newChatBtn = document.getElementById('newChatBtn');
+const clearAllChatsBtn = document.getElementById('clearAllChatsBtn');
+const quranCardBtn = document.getElementById('quranCardBtn');
+const quizCardBtn = document.getElementById('quizCardBtn');
+const prophetsCardBtn = document.getElementById('prophetsCardBtn');
+const duasCardBtn = document.getElementById('duasCardBtn');
+const asharahCardBtn = document.getElementById('asharahCardBtn');
+const companionsCardBtn = document.getElementById('companionsCardBtn');
+const recentListEl = document.getElementById('recentList');
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+let chats = loadChats();
+let activeChatId = null;
+
+const quranDeck = [...STARTER_QURAN];
+const quizDeck = [...STARTER_QUIZ];
+const prophetsDeck = [...STARTER_PROPHETS];
+const duasDeck = [...STARTER_DUAS];
+const asharahDeck = [...STARTER_ASHARAH];
+const companionsDeck = [...STARTER_COMPANIONS];
+
+let quizAnswers = [];
+let quranIndex = 0;
+let quizIndex = 0;
+let prophetIndex = 0;
+let duaIndex = 0;
+let asharahIndex = 0;
+let companionIndex = 0;
+let moduleBoxEl = null;
+let isLoadingDynamic = false;
+
+function escapeHtml(str) {
+  return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function formatInline(text) {
+  return escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/\*([^*\n]+)\*/g, '<em>$1</em>');
+}
+function formatAnswer(text) {
+  const lines = String(text || '').replace(/\r\n/g, '\n').split('\n');
+  let html = '', listType = null;
+  function closeList() { if (listType) { html += `</${listType}>`; listType = null; } }
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) { closeList(); continue; }
+    const hMatch = line.match(/^#{1,3}\s+(.*)$/);
+    if (hMatch) { closeList(); html += `<h3>${formatInline(hMatch[1])}</h3>`; continue; }
+    const qMatch = line.match(/^>\s?(.*)$/);
+    if (qMatch) { closeList(); html += `<blockquote>${formatInline(qMatch[1])}</blockquote>`; continue; }
+    const olMatch = line.match(/^\d+\.\s+(.*)$/);
+    if (olMatch) { if (listType !== 'ol') { closeList(); html += '<ol>'; listType = 'ol'; } html += `<li>${formatInline(olMatch[1])}</li>`; continue; }
+    const ulMatch = line.match(/^[-*•]\s+(.*)$/);
+    if (ulMatch) { if (listType !== 'ul') { closeList(); html += '<ul>'; listType = 'ul'; } html += `<li>${formatInline(ulMatch[1])}</li>`; continue; }
+    closeList(); html += `<p>${formatInline(line)}</p>`;
+  }
+  closeList();
+  return html || `<p>${escapeHtml(text)}</p>`;
+}
+
+function loadChats() {
+  try { const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(parsed) ? parsed.slice(0, 3) : []; }
+  catch { return []; }
+}
+function saveChats() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(chats.slice(0, 3))); } catch {} }
+
+function deleteChat(id) {
+  chats = chats.filter((c) => c.id !== id);
+  saveChats();
+  if (activeChatId === id) {
+    activeChatId = null;
+    renderChatMessages([]);
+  }
+  renderRecent();
+}
+
+function clearAllChats() {
+  chats = [];
+  activeChatId = null;
+  try { localStorage.removeItem(STORAGE_KEY); } catch {}
+  renderChatMessages([]);
+  renderRecent();
+}
+
+function renderRecent() {
+  recentListEl.innerHTML = '';
+  clearAllChatsBtn.style.display = chats.length ? 'inline-block' : 'none';
+
+  if (!chats.length) {
+    const p = document.createElement('p');
+    p.className = 'recent-empty';
+    p.textContent = 'Your last 3 chats will appear here.';
+    recentListEl.appendChild(p);
+    return;
+  }
+
+  chats.forEach((c) => {
+    const row = document.createElement('div');
+    row.className = 'recent-row';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'recent-item' + (c.id === activeChatId ? ' active' : '');
+    btn.textContent = c.title || 'Islamic GPT Chat';
+    btn.title = c.title || 'Open chat';
+    btn.addEventListener('click', () => loadChat(c.id));
+
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'recent-del';
+    del.textContent = '×';
+    del.setAttribute('aria-label', `Delete ${c.title || 'chat'}`);
+    del.title = 'Delete chat';
+    del.addEventListener('click', (e) => {
+      e.stopPropagation();
+      deleteChat(c.id);
+    });
+
+    row.appendChild(btn);
+    row.appendChild(del);
+    recentListEl.appendChild(row);
+  });
+}
+
+function bubble(text, who) {
+  const d = document.createElement('div'); d.className = 'msg ' + who;
+  if (who === 'bot') d.innerHTML = formatAnswer(text); else d.textContent = text;
+  chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight; return d;
+}
+
+function ensureModuleBox(themeClass) {
+  if (!moduleBoxEl || !moduleBoxEl.isConnected) { moduleBoxEl = document.createElement('div'); chatEl.appendChild(moduleBoxEl); }
+  moduleBoxEl.className = `module-box ${themeClass}`; return moduleBoxEl;
+}
+
+function renderChatMessages(messages) {
+  chatEl.innerHTML = ''; moduleBoxEl = null; bubble(WELCOME_MSG, 'bot');
+  messages.forEach((m) => bubble(m.content, m.role === 'user' ? 'user' : 'bot'));
+}
+
+function startNewChat() { activeChatId = null; renderChatMessages([]); renderRecent(); input.focus(); }
+function loadChat(id) {
+  const found = chats.find((c) => c.id === id); if (!found) return;
+  activeChatId = found.id; renderChatMessages(found.messages); renderRecent();
+}
+function ensureActiveChat(firstQuestion) {
+  if (activeChatId) { const existing = chats.find((c) => c.id === activeChatId); if (existing) return existing; }
+  const title = firstQuestion.trim().slice(0, 38) + (firstQuestion.trim().length > 38 ? '…' : '');
+  const newChat = { id: Date.now().toString(), title, messages: [] };
+  chats.unshift(newChat); chats = chats.slice(0, 3); activeChatId = newChat.id; return newChat;
+}
+
+async function callAI(prompt) {
+  const r = await fetch('/api/chat', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ messages: [{ role: 'user', content: prompt }] })
+  });
+  const data = await r.json();
+  if (!data.answer) throw new Error(data.error || 'No answer returned.');
+  return data.answer;
+}
+
+function parsePointsCard(rawText, defaults) {
+  const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+  let title = '', meta = '', source = '', takeaway = '', transliteration = '', meaning = '';
+  const points = [];
+  for (const line of lines) {
+    const clean = line.replace(/\*\*/g, '');
+    if (/^(name|title)\s*:/i.test(clean)) title = clean.replace(/^(name|title)\s*:/i, '').trim();
+    else if (/^(role|ref|when)\s*:/i.test(clean)) meta = clean.replace(/^(role|ref|when)\s*:/i, '').trim();
+    else if (/^say\s*:/i.test(clean)) transliteration = clean.replace(/^say\s*:/i, '').trim();
+    else if (/^meaning\s*:/i.test(clean)) meaning = clean.replace(/^meaning\s*:/i, '').trim();
+    else if (/^source\s*:/i.test(clean)) source = clean.replace(/^source\s*:/i, '').trim();
+    else if (/^(lesson|takeaway)\s*:/i.test(clean)) takeaway = clean.replace(/^(lesson|takeaway)\s*:/i, '').trim();
+    else if (/^\d+\.\s+/.test(clean)) points.push(clean.replace(/^\d+\.\s+/, '').trim());
+  }
+  if (!title || points.length < 3) return null;
+  return {
+    name: title, title,
+    role: meta || defaults.role, ref: meta || defaults.ref, when: meta || defaults.when,
+    transliteration: transliteration || defaults.transliteration, meaning: meaning || defaults.meaning,
+    source: source || defaults.source, points: points.slice(0, 5),
+    takeaway: takeaway || defaults.takeaway, isAI: true
+  };
+}
+
+function parseQuizCard(rawText) {
+  const lines = String(rawText || '').replace(/\r\n/g, '\n').split('\n').map(l => l.trim()).filter(Boolean);
+  let q = '', note = '', answerIndex = 0; const options = [];
+  for (const line of lines) {
+    const clean = line.replace(/\*\*/g, '');
+    if (/^question\s*:/i.test(clean)) q = clean.replace(/^question\s*:/i, '').trim();
+    else if (/^[A-D]\)\s*/i.test(clean)) options.push(clean.replace(/^[A-D]\)\s*/i, '').trim());
+    else if (/^answer\s*:/i.test(clean)) {
+      const letter = clean.replace(/^answer\s*:/i, '').trim().charAt(0).toUpperCase();
+      answerIndex = Math.max(0, ['A', 'B', 'C', 'D'].indexOf(letter));
+    } else if (/^note\s*:/i.test(clean)) note = clean.replace(/^note\s*:/i, '').trim();
+  }
+  if (!q || options.length < 4) return null;
+  return { q, options: options.slice(0, 4), answerIndex, note: note || 'Verify with a trusted reference.', isAI: true };
+}
+
+/* 1. Quran Corner */
+function renderQuran(loadingMsg = '') {
+  const box = ensureModuleBox('theme-emerald');
+  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Quran Corner</span><span class="module-meta">Lesson #${quranIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
+  const item = quranDeck[quranIndex];
+  box.innerHTML = `
+    <div class="module-top">
+      <span class="module-pill">Quran Corner</span>
+      <span class="module-meta">Lesson #${quranIndex + 1} · ${escapeHtml(item.ref)}${item.isAI ? ' <span class="ai-badge">Live</span>' : ''}</span>
+    </div>
+    <div class="module-title">${escapeHtml(item.title)}</div>
+    <ol class="module-points">${item.points.slice(0, 5).map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ol>
+    <div class="module-callout"><strong>Remember:</strong> ${escapeHtml(item.takeaway)}</div>
+    <div class="module-actions">
+      <button type="button" class="module-btn secondary" id="quranBackBtn" ${quranIndex === 0 ? 'disabled' : ''}>← Back</button>
+      <button type="button" class="module-btn" id="quranNextBtn">Next Lesson →</button>
+    </div>
+  `;
+  document.getElementById('quranBackBtn').addEventListener('click', () => { if (quranIndex > 0) { quranIndex -= 1; renderQuran(); } });
+  document.getElementById('quranNextBtn').addEventListener('click', goNextQuran);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+async function goNextQuran() {
+  if (isLoadingDynamic) return;
+  if (quranIndex + 1 < quranDeck.length) { quranIndex += 1; renderQuran(); return; }
+  isLoadingDynamic = true; renderQuran('Loading another Quran lesson with complete key facts…');
+  try {
+    const seen = quranDeck.map(x => x.title).join(', ');
+    const raw = await callAI(`Give ONE Quran Surah or passage lesson NOT in: ${seen}. ${ACCURACY_RULE}\nExact format:\nTitle: <Surah name>\nRef: <Quran surah:ayah>\n1. <concrete key fact>\n2. <concrete key fact>\n3. <concrete key fact>\n4. <concrete key fact>\n5. <concrete key fact>\nLesson: <clear takeaway>`);
+    const card = parsePointsCard(raw, { ref: 'Quran', takeaway: 'Reflect on these verses.' });
+    if (!card) throw new Error('Could not parse Quran lesson.');
+    quranDeck.push(card); quranIndex = quranDeck.length - 1; renderQuran();
+  } catch (err) { renderQuran(); bubble('Could not load the next Quran lesson: ' + err.message, 'bot'); }
+  finally { isLoadingDynamic = false; }
+}
+
+/* 2. Daily Quiz */
+function renderQuiz(loadingMsg = '') {
+  const box = ensureModuleBox('theme-gold');
+  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Daily Quiz</span><span class="module-meta">Question #${quizIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
+  const score = quizAnswers.reduce((acc, c, i) => (c !== undefined && quizDeck[i] && c === quizDeck[i].answerIndex ? acc + 1 : acc), 0);
+  const item = quizDeck[quizIndex], savedChoice = quizAnswers[quizIndex], hasAnswered = savedChoice !== undefined;
+  box.innerHTML = `
+    <div class="module-top">
+      <span class="module-pill">Daily Quiz</span>
+      <span class="module-meta">Question #${quizIndex + 1} · Score: ${score}${item.isAI ? ' <span class="ai-badge">Live</span>' : ''}</span>
+    </div>
+    <div class="module-title">${escapeHtml(item.q)}</div>
+    <div class="quiz-options">
+      ${item.options.map((opt, idx) => {
+        let cls = 'quiz-opt';
+        if (hasAnswered) { if (idx === item.answerIndex) cls += ' correct'; else if (idx === savedChoice && savedChoice !== item.answerIndex) cls += ' wrong'; }
+        return `<button type="button" class="${cls}" data-idx="${idx}" ${hasAnswered ? 'disabled' : ''}>${escapeHtml(opt)}</button>`;
+      }).join('')}
+    </div>
+    ${hasAnswered ? `<div class="quiz-feedback ${savedChoice === item.answerIndex ? 'ok' : 'retry'}">${savedChoice === item.answerIndex ? 'Correct! MashaAllah. ' : 'Not quite. '}${escapeHtml(item.note)}</div>` : ''}
+    <div class="module-actions">
+      <button type="button" class="module-btn secondary" id="quizBackBtn" ${quizIndex === 0 ? 'disabled' : ''}>← Back</button>
+      <button type="button" class="module-btn" id="quizNextBtn">Next Question →</button>
+    </div>
+  `;
+  if (!hasAnswered) box.querySelectorAll('.quiz-opt').forEach((btn) => btn.addEventListener('click', () => { quizAnswers[quizIndex] = Number(btn.dataset.idx); renderQuiz(); }));
+  document.getElementById('quizBackBtn').addEventListener('click', () => { if (quizIndex > 0) { quizIndex -= 1; renderQuiz(); } });
+  document.getElementById('quizNextBtn').addEventListener('click', goNextQuiz);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+async function goNextQuiz() {
+  if (isLoadingDynamic) return;
+  if (quizIndex + 1 < quizDeck.length) { quizIndex += 1; renderQuiz(); return; }
+  isLoadingDynamic = true; renderQuiz('Loading a new quiz question…');
+  try {
+    const seen = quizDeck.map(x => x.q).slice(-5).join(' | ');
+    const raw = await callAI(`Give ONE Islamic multiple-choice question different from: ${seen}. ${ACCURACY_RULE}\nExact format:\nQuestion: <specific factual question>\nA) <opt1>\nB) <opt2>\nC) <opt3>\nD) <opt4>\nAnswer: <A/B/C/D>\nNote: <factual explanation with Quran/Sihah Sittah ref>`);
+    const card = parseQuizCard(raw);
+    if (!card) throw new Error('Could not parse quiz question.');
+    quizDeck.push(card); quizIndex = quizDeck.length - 1; renderQuiz();
+  } catch (err) { renderQuiz(); bubble('Could not load the next quiz question: ' + err.message, 'bot'); }
+  finally { isLoadingDynamic = false; }
+}
+
+/* 3. Prophets */
+function renderProphet(loadingMsg = '') {
+  const box = ensureModuleBox('theme-sky');
+  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Prophets</span><span class="module-meta">Prophet #${prophetIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
+  const p = prophetsDeck[prophetIndex];
+  box.innerHTML = `
+    <div class="module-top">
+      <span class="module-pill">Prophets</span>
+      <span class="module-meta">Prophet #${prophetIndex + 1} · ${escapeHtml(p.role)}${p.isAI ? ' <span class="ai-badge">Live</span>' : ''}</span>
+    </div>
+    <div class="module-title">${escapeHtml(p.name)}</div>
+    <ol class="module-points">${p.points.slice(0, 5).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ol>
+    <div class="module-callout"><strong>Source Note:</strong> ${escapeHtml(p.source)}<br><strong>Key Lesson:</strong> ${escapeHtml(p.takeaway)}</div>
+    <div class="module-actions">
+      <button type="button" class="module-btn secondary" id="prophetBackBtn" ${prophetIndex === 0 ? 'disabled' : ''}>← Back</button>
+      <button type="button" class="module-btn" id="prophetNextBtn">Next Prophet →</button>
+    </div>
+  `;
+  document.getElementById('prophetBackBtn').addEventListener('click', () => { if (prophetIndex > 0) { prophetIndex -= 1; renderProphet(); } });
+  document.getElementById('prophetNextBtn').addEventListener('click', goNextProphet);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+async function goNextProphet() {
+  if (isLoadingDynamic) return;
+  if (prophetIndex + 1 < prophetsDeck.length) { prophetIndex += 1; renderProphet(); return; }
+  isLoadingDynamic = true; renderProphet('Loading the next Prophet with complete key facts…');
+  try {
+    const seen = prophetsDeck.map(p => p.name.split('(')[0].trim()).join(', ');
+    const raw = await callAI(`Give ONE Prophet in Islam NOT in: ${seen}. ${ACCURACY_RULE}\nExact format:\nName: <name>\nRole: <short role>\n1. <major historical event/miracle/fact>\n2. <major historical event/miracle/fact>\n3. <major historical event/miracle/fact>\n4. <major historical event/miracle/fact>\n5. <major historical event/miracle/fact>\nSource: <Quran/Sihah Sittah ref, or note honestly if uncertain>\nLesson: <clear takeaway>`);
+    const card = parsePointsCard(raw, { role: 'Prophet of Allah', source: 'Quran / Sihah Sittah', takeaway: 'Trust in Allah.' });
+    if (!card) throw new Error('Could not parse Prophet card.');
+    prophetsDeck.push(card); prophetIndex = prophetsDeck.length - 1; renderProphet();
+  } catch (err) { renderProphet(); bubble('Could not load the next Prophet: ' + err.message, 'bot'); }
+  finally { isLoadingDynamic = false; }
+}
+
+/* 4. Daily Duas */
+function renderDua(loadingMsg = '') {
+  const box = ensureModuleBox('theme-pink');
+  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Daily Duas</span><span class="module-meta">Dua #${duaIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
+  const d = duasDeck[duaIndex];
+  box.innerHTML = `
+    <div class="module-top">
+      <span class="module-pill">Daily Duas</span>
+      <span class="module-meta">Dua #${duaIndex + 1} · ${escapeHtml(d.when)}${d.isAI ? ' <span class="ai-badge">Live</span>' : ''}</span>
+    </div>
+    <div class="module-title">${escapeHtml(d.title)}</div>
+    <div class="module-callout"><strong>Say:</strong> ${escapeHtml(d.transliteration)}<br><strong>Meaning:</strong> ${escapeHtml(d.meaning)}</div>
+    <ol class="module-points">${d.points.slice(0, 5).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ol>
+    <div class="module-actions">
+      <button type="button" class="module-btn secondary" id="duaBackBtn" ${duaIndex === 0 ? 'disabled' : ''}>← Back</button>
+      <button type="button" class="module-btn" id="duaNextBtn">Next Dua →</button>
+    </div>
+  `;
+  document.getElementById('duaBackBtn').addEventListener('click', () => { if (duaIndex > 0) { duaIndex -= 1; renderDua(); } });
+  document.getElementById('duaNextBtn').addEventListener('click', goNextDua);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+async function goNextDua() {
+  if (isLoadingDynamic) return;
+  if (duaIndex + 1 < duasDeck.length) { duaIndex += 1; renderDua(); return; }
+  isLoadingDynamic = true; renderDua('Loading another authentic daily Dua…');
+  try {
+    const seen = duasDeck.map(d => d.title).join(', ');
+    const raw = await callAI(`Give ONE authentic daily Dua NOT in: ${seen}. ${ACCURACY_RULE}\nExact format:\nTitle: <occasion>\nWhen: <when to say>\nSay: <transliteration>\nMeaning: <English meaning>\n1. <context/hadith fact>\n2. <context/hadith fact>\n3. <context/hadith fact>\nSource: <Sihah Sittah or Quran reference>`);
+    const card = parsePointsCard(raw, { when: 'Daily life', transliteration: 'SubhanAllah', meaning: 'Glory be to Allah.', source: 'Sihah Sittah' });
+    if (!card) throw new Error('Could not parse Dua card.');
+    duasDeck.push(card); duaIndex = duasDeck.length - 1; renderDua();
+  } catch (err) { renderDua(); bubble('Could not load the next Dua: ' + err.message, 'bot'); }
+  finally { isLoadingDynamic = false; }
+}
+
+/* 5. Asharah Mubasharah */
+function renderAsharah(loadingMsg = '') {
+  const box = ensureModuleBox('theme-plum');
+  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Asharah Mubasharah</span><span class="module-meta">Companion #${asharahIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
+  const c = asharahDeck[asharahIndex];
+  box.innerHTML = `
+    <div class="module-top">
+      <span class="module-pill">Asharah Mubasharah</span>
+      <span class="module-meta">Companion #${asharahIndex + 1} · ${escapeHtml(c.role)}${c.isAI ? ' <span class="ai-badge">Live</span>' : ''}</span>
+    </div>
+    <div class="module-title">${escapeHtml(c.name)}</div>
+    <ol class="module-points">${c.points.slice(0, 5).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ol>
+    <div class="module-callout"><strong>Source Note:</strong> ${escapeHtml(c.source)}<br><strong>Key Lesson:</strong> ${escapeHtml(c.takeaway)}</div>
+    <div class="module-actions">
+      <button type="button" class="module-btn secondary" id="asharahBackBtn" ${asharahIndex === 0 ? 'disabled' : ''}>← Back</button>
+      <button type="button" class="module-btn" id="asharahNextBtn">Next Companion →</button>
+    </div>
+  `;
+  document.getElementById('asharahBackBtn').addEventListener('click', () => { if (asharahIndex > 0) { asharahIndex -= 1; renderAsharah(); } });
+  document.getElementById('asharahNextBtn').addEventListener('click', goNextAsharah);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+async function goNextAsharah() {
+  if (isLoadingDynamic) return;
+  if (asharahIndex + 1 < asharahDeck.length) { asharahIndex += 1; renderAsharah(); return; }
+  isLoadingDynamic = true; renderAsharah('Loading another prominent companion beyond the 10…');
+  try {
+    const seen = asharahDeck.map(c => c.name.split('(')[0].trim()).join(', ');
+    const raw = await callAI(`Clearly state that the Asharah Mubasharah narration names 10 companions, then give ONE other major Sahabi/Sahabiyah NOT in: ${seen}. ${ACCURACY_RULE}\nExact format:\nName: <name>\nRole: <short role>\n1. <major fact/battle/sacrifice>\n2. <major fact/battle/sacrifice>\n3. <major fact/battle/sacrifice>\n4. <major fact/battle/sacrifice>\n5. <major fact/battle/sacrifice>\nSource: <Sihah Sittah ref + note on 10-companion narration>\nLesson: <clear takeaway>`);
+    const card = parsePointsCard(raw, { role: 'Companion (PBUH)', source: 'Asharah narration is 10; see Sihah Sittah', takeaway: 'Follow righteous companions.' });
+    if (!card) throw new Error('Could not parse companion card.');
+    asharahDeck.push(card); asharahIndex = asharahDeck.length - 1; renderAsharah();
+  } catch (err) { renderAsharah(); bubble('Could not load the next companion: ' + err.message, 'bot'); }
+  finally { isLoadingDynamic = false; }
+}
+
+/* 6. Companions of Prophet Muhammad (PBUH) */
+function renderCompanion(loadingMsg = '') {
+  const box = ensureModuleBox('theme-teal');
+  if (loadingMsg) { box.innerHTML = `<div class="module-top"><span class="module-pill">Companions (PBUH)</span><span class="module-meta">Companion #${companionIndex + 2}</span></div><div class="loading-note">${escapeHtml(loadingMsg)}</div>`; chatEl.scrollTop = chatEl.scrollHeight; return; }
+  const c = companionsDeck[companionIndex];
+  box.innerHTML = `
+    <div class="module-top">
+      <span class="module-pill">Companions (PBUH)</span>
+      <span class="module-meta">Companion #${companionIndex + 1} · ${escapeHtml(c.role)}${c.isAI ? ' <span class="ai-badge">Live</span>' : ''}</span>
+    </div>
+    <div class="module-title">${escapeHtml(c.name)}</div>
+    <ol class="module-points">${c.points.slice(0, 5).map((pt) => `<li>${escapeHtml(pt)}</li>`).join('')}</ol>
+    <div class="module-callout"><strong>Source Note:</strong> ${escapeHtml(c.source)}<br><strong>Key Lesson:</strong> ${escapeHtml(c.takeaway)}</div>
+    <div class="module-actions">
+      <button type="button" class="module-btn secondary" id="companionBackBtn" ${companionIndex === 0 ? 'disabled' : ''}>← Back</button>
+      <button type="button" class="module-btn" id="companionNextBtn">Next Companion →</button>
+    </div>
+  `;
+  document.getElementById('companionBackBtn').addEventListener('click', () => { if (companionIndex > 0) { companionIndex -= 1; renderCompanion(); } });
+  document.getElementById('companionNextBtn').addEventListener('click', goNextCompanion);
+  chatEl.scrollTop = chatEl.scrollHeight;
+}
+async function goNextCompanion() {
+  if (isLoadingDynamic) return;
+  if (companionIndex + 1 < companionsDeck.length) { companionIndex += 1; renderCompanion(); return; }
+  isLoadingDynamic = true; renderCompanion('Loading the next Companion with complete key facts…');
+  try {
+    const seen = companionsDeck.map(c => c.name.split('(')[0].trim()).join(', ');
+    const raw = await callAI(`Give ONE Companion (Sahabi or Sahabiyah) of Prophet Muhammad (PBUH) NOT in: ${seen}. ${ACCURACY_RULE}\nExact format:\nName: <name>\nRole: <short role>\n1. <major fact/battle/sacrifice>\n2. <major fact/battle/sacrifice>\n3. <major fact/battle/sacrifice>\n4. <major fact/battle/sacrifice>\n5. <major fact/battle/sacrifice>\nSource: <Quran/Sihah Sittah ref, or note honestly if uncertain>\nLesson: <clear takeaway>`);
+    const card = parsePointsCard(raw, { role: 'Companion (PBUH)', source: 'Sihah Sittah', takeaway: 'Learn from the Sahabah.' });
+    if (!card) throw new Error('Could not parse Companion card.');
+    companionsDeck.push(card); companionIndex = companionsDeck.length - 1; renderCompanion();
+  } catch (err) { renderCompanion(); bubble('Could not load the next Companion: ' + err.message, 'bot'); }
+  finally { isLoadingDynamic = false; }
+}
+
+async function ask(q) {
+  const question = q.trim(); if (!question) return;
+  const currentChat = ensureActiveChat(question);
+  currentChat.messages.push({ role: 'user', content: question });
+  saveChats(); renderRecent();
+  bubble(question, 'user'); input.value = '';
+  sendBtn.disabled = true; sendBtn.textContent = 'Thinking…';
+  const wait = bubble('Thinking of a careful, complete answer…', 'bot');
+  try {
+    const r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: currentChat.messages.slice(-12) })
+    });
+    const data = await r.json();
+    const answer = data.answer || data.error || 'Something went wrong.';
+    wait.innerHTML = formatAnswer(answer);
+    currentChat.messages.push({ role: 'assistant', content: answer });
+    saveChats();
+  } catch (e) {
+    const errMsg = 'I could not connect to the server. Please try again.';
+    wait.innerHTML = formatAnswer(errMsg);
+    currentChat.messages.push({ role: 'assistant', content: errMsg });
+    saveChats();
+  } finally {
+    sendBtn.disabled = false; sendBtn.textContent = 'Ask Islamic GPT'; chatEl.scrollTop = chatEl.scrollHeight;
+  }
+}
+
+form.addEventListener('submit', (e) => { e.preventDefault(); ask(input.value); });
+newChatBtn.addEventListener('click', startNewChat);
+clearAllChatsBtn.addEventListener('click', clearAllChats);
+quranCardBtn.addEventListener('click', () => { quranIndex = 0; renderQuran(); });
+quizCardBtn.addEventListener('click', () => { quizAnswers = []; quizIndex = 0; renderQuiz(); });
+prophetsCardBtn.addEventListener('click', () => { prophetIndex = 0; renderProphet(); });
+duasCardBtn.addEventListener('click', () => { duaIndex = 0; renderDua(); });
+asharahCardBtn.addEventListener('click', () => { asharahIndex = 0; renderAsharah(); });
+companionsCardBtn.addEventListener('click', () => { companionIndex = 0; renderCompanion(); });
+document.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => ask(b.dataset.q)));
+
+startNewChat();
+</script>
+</body>
+</html>

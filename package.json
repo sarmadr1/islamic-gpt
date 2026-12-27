@@ -1,0 +1,15 @@
+{
+  "name": "islamic-gpt-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A starter website for an Islam-focused AI assistant",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "^4.80.0"
+  }
+}
